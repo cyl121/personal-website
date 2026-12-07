@@ -3,153 +3,145 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>我的作品集</title>
-  <link rel="stylesheet" href="../style.css">
-  <link rel="alternate" hreflang="zh-Hant" href="https://cyl121.github.io/resume-website/projects.html" />
-  <link rel="alternate" hreflang="en" href="https://cyl121.github.io/resume-website/projects-en.html" />
-
+  <title>作品集｜周聿朗 (Yu-Lang Chou)</title>
   <script>
-    window.onscroll = function() {scrollFunction()};
-    function scrollFunction() {
-      const btn = document.getElementById("topBtn");
-      if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
-        btn.style.display = "block";
-      } else {
-        btn.style.display = "none";
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
       }
-    }
-    function topFunction() {
-      document.body.scrollTop = 0;
-      document.documentElement.scrollTop = 0;
-    }
+    })();
   </script>
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://cyl121.github.io/resume-website/zh/projects.html" />
+  <link rel="alternate" hreflang="en" href="https://cyl121.github.io/resume-website/en/projects.html" />
 </head>
 <body>
-  <button id="theme-toggle" class="theme-button floating-theme">🌙</button>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">YL</span>
+        <span>Yu-Lang Chou</span>
+      </a>
 
-  <div class="logo-container">
-    <a href="index.html">
-      <img src="../img/logo.png" alt="Logo" class="logo-img">
-    </a>
-    <span class="logo-name">Yu Lang Chou</span>
-  </div>
+      <nav class="nav-links" id="navbar" aria-label="主導覽列">
+        <a href="index.html">首頁</a>
+        <a href="resume.html">履歷</a>
+        <a href="projects.html" class="active">作品集</a>
+        <a href="contact.html">聯絡</a>
+      </nav>
 
-  <header class="main-header">
-
-    <!-- ✅ 漢堡按鈕 -->
-    <button class="menu-toggle" id="menu-toggle">☰</button>
-
-    <!-- ✅ 導覽列選單 -->
-    <nav class="navbar" id="navbar">
-      <a href="index.html">首頁</a>
-      <a href="resume.html">履歷</a>
-      <a href="projects.html">作品集</a>
-      <a href="contact.html">聯絡我</a>
-    </nav>
-</header>
-
-
-  <!-- 內容段放這裡 -->
-  <section class="projects-section">
-  <h2>我的作品集</h2>
-  
-  <div class="filter-buttons">
-    <button onclick="filterProjects('all')">全部</button>
-    <button onclick="filterProjects('frontend')">前端作品</button>
-    <button onclick="filterProjects('backend')">全端作品</button>
-    <button onclick="filterProjects('app')">APP 開發</button>
-    <button onclick="filterProjects('llm')">LLM 專案</button>
-  </div>
-
-  <div class="projects-grid">
-    <div class="project-card llm backend">
-      <img src="../img/project5.svg" alt="ESG 與財報可驗證問答系統（esg-financial-rag）">
-      <h3>ESG 與財報可驗證問答系統（esg-financial-rag）</h3>
-      <div class="project-tags">
-        <span class="tech-tag">Python</span>
-        <span class="tech-tag">FastAPI</span>
-        <span class="tech-tag">Gemini API</span>
-        <span class="tech-tag">BM25 + RRF</span>
-        <span class="tech-tag">Pydantic</span>
-        <span class="tech-tag">Tailwind CSS</span>
-        <span class="tech-tag">GitHub Actions</span>
+      <div class="nav-actions">
+        <a href="../en/projects.html" class="lang-switch" aria-label="Switch to English">
+          <span class="active">中</span>
+          <span class="sep">/</span>
+          <span>EN</span>
+        </a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切換深淺色主題" title="切換深淺色主題">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="開啟選單" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
       </div>
-      <p class="project-desc">針對 ESG 與財報數據實作 BM25 + gemini-embedding-2 混合檢索（RRF）與 429 限流退避重試；採用 gemini-3.8-flash 結構化輸出與逐字引用查核防幻覺；打造日夜雙模式 FinTech 介面，並具備 10 項離線自動化測試與 GitHub Actions CI。</p>
-      <a href="https://github.com/cyl121/esg-financial-rag" target="_blank">前往查看 →</a>
     </div>
+  </header>
 
-    <div class="project-card frontend">
-      <img src="../img/project1.png" alt="我的履歷網站">
-      <h3>我的履歷網站</h3>
-      <p>這是我用 HTML、CSS 製作的個人網站。</p>
-      <a href="https://cyl121.github.io/resume-website/" target="_blank">前往查看 →</a>
+  <main>
+    <div class="container">
+      <div class="page-header">
+        <span class="page-eyebrow">FEATURED PROJECT</span>
+        <h1>精選代表作</h1>
+        <p>聚焦於金融與 ESG 文件的可驗證檢索增強生成（Verifiable RAG）系統工程實作。</p>
+      </div>
+
+      <article class="featured-card">
+        <div class="featured-media">
+          <img src="../img/project5.svg" alt="ESG 與財報可驗證問答系統（esg-financial-rag）" />
+        </div>
+
+        <div class="featured-body">
+          <span class="featured-kicker">FEATURED PROJECT · FINTECH RAG</span>
+          <h2>ESG 與財報可驗證問答系統（esg-financial-rag）</h2>
+          <p class="featured-lead">
+            面向高精確度金融與 ESG 揭露資料設計的端到端可驗證問答系統，結合混合檢索、結構化輸出與逐字引用查核防範大型語言模型幻覺。
+          </p>
+
+          <ul class="highlight-list">
+            <li>
+              <strong>混合檢索與限流韌性</strong>：針對 ESG 與財報數據實作 <span class="metric-chip">BM25</span> + <span class="metric-chip">gemini-embedding-2</span> 混合檢索（RRF），並內建 <span class="metric-chip">429</span> 限流退避重試機制確保服務穩定。
+            </li>
+            <li>
+              <strong>結構化輸出與防幻覺查核</strong>：採用 <span class="metric-chip">gemini-3.8-flash</span> 結構化輸出（Structured Outputs）與逐字引用查核（Verbatim Citation Verification），確保每一筆回答皆可追溯至原始報告段落。
+            </li>
+            <li>
+              <strong>日夜雙模式 FinTech 介面與自動化 CI</strong>：打造日夜雙模式 FinTech 互動介面，並具備 <span class="metric-chip">10 項</span> 離線自動化測試與 GitHub Actions CI 驗證流程。
+            </li>
+          </ul>
+
+          <div class="pill-list featured-tags">
+            <span class="skill-pill">Python</span>
+            <span class="skill-pill">FastAPI</span>
+            <span class="skill-pill">Gemini API</span>
+            <span class="skill-pill">BM25 + RRF</span>
+            <span class="skill-pill">Structured Outputs</span>
+            <span class="skill-pill">Tailwind CSS</span>
+            <span class="skill-pill">GitHub Actions</span>
+          </div>
+
+          <div class="featured-actions">
+            <a href="https://github.com/cyl121/esg-financial-rag" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              前往 GitHub 專案 ↗
+            </a>
+          </div>
+        </div>
+      </article>
     </div>
+  </main>
 
-    <div class="project-card frontend backend">  <!-- ✅ 同時屬於前端與全端 -->
-      <img src="../img/project2.png" alt="簡易支付系統網站">
-      <h3>簡易支付系統網站</h3>
-      <p>使用 Node.js + MySQL 和 HTML/CSS/JS。</p>
-      <a href="https://github.com/cyl121/payment-system" target="_blank">前往查看 →</a>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 周聿朗 (Yu-Lang Chou)</span>
+      <div class="footer-links">
+        <a href="https://github.com/cyl121" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="contact.html">聯絡我</a>
+      </div>
     </div>
-
-    <div class="project-card app">
-      <img src="../img/project3.png" alt="我製作的一個猜節日APP">
-      <h3>我製作的一個猜節日APP</h3>
-      <p>這是我用 Kotlin 製作的一個小APP。</p>
-      <a href="https://github.com/cyl121/festival-guess" target="_blank">前往查看 →</a>
-    </div>
-
-    <div class="project-card backend">
-      <img src="../img/project4.png" alt="Todo List 專案">
-      <h3>Todo List 專案</h3>
-      <p>全端任務列表系統，使用 Node.js + MySQL 和 HTML/CSS/JS。</p>
-      <a href="https://github.com/cyl121/todo-list" target="_blank">前往查看 →</a>
-    </div>
-
-    </div>
-  </section>
-
-  <footer>
-    <p>📧 Email: cyl.0121haha@gmail.com</p>
-    <p style="text-align:center; font-style:italic;">
-      本履歷網站網址：<br>
-      <a href="https://cyl121.github.io/resume-website/" target="_blank">https://cyl121.github.io/resume-website/</a>
-    </p>
   </footer>
 
-  <button onclick="topFunction()" id="topBtn" title="回到上方">⬆</button>
-  
   <script>
-    const toggleButton = document.getElementById("theme-toggle");
+    (function () {
+      var themeBtn = document.getElementById("theme-toggle");
+      if (themeBtn) {
+        themeBtn.addEventListener("click", function () {
+          var current = document.documentElement.getAttribute("data-theme") || "dark";
+          var next = current === "dark" ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", next);
+          try {
+            localStorage.setItem("theme", next);
+          } catch (e) {}
+        });
+      }
 
-    toggleButton.addEventListener("click", () => {
-      document.body.classList.toggle("dark-mode");
-      toggleButton.textContent = document.body.classList.contains("dark-mode") ? "☀️" : "🌙";
-    });
-  </script>
-
-  <script>
-    const menuToggle = document.getElementById("menu-toggle");
-    const navbar = document.getElementById("navbar");
-
-    if (menuToggle && navbar) {
-      menuToggle.addEventListener("click", () => {
-        navbar.classList.toggle("active");
-      });
-    }
-  </script>
-  <!--篩選功能-->
-  <script>
-    function filterProjects(category) {
-      const cards = document.querySelectorAll('.project-card');
-      cards.forEach(card => {
-        if (category === 'all') {
-          card.style.display = 'block';
-        } else {
-          card.style.display = card.classList.contains(category) ? 'block' : 'none';
-        }
-      });
-    }
+      var menuBtn = document.getElementById("menu-toggle");
+      var navbar = document.getElementById("navbar");
+      if (menuBtn && navbar) {
+        menuBtn.addEventListener("click", function () {
+          var isOpen = navbar.classList.toggle("active");
+          menuBtn.setAttribute("aria-expanded", String(isOpen));
+        });
+      }
+    })();
   </script>
 </body>
 </html>

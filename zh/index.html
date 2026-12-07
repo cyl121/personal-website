@@ -1,129 +1,130 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>我的履歷</title>
-    <link rel="stylesheet" href="../style.css">
-    <!-- 語言對應 hreflang -->
-    <link rel="alternate" hreflang="zh-Hant" href="https://cyl121.github.io/resume-website/index.html" />
-    <link rel="alternate" hreflang="en" href="https://cyl121.github.io/resume-website/index-en.html" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>周聿朗 (Yu-Lang Chou)｜LLM、可驗證 RAG 與 FinTech AI 開發</title>
   <script>
-    // 出現按鈕的捲動條件
-    window.onscroll = function() {scrollFunction()};
-    function scrollFunction() {
-        const btn = document.getElementById("topBtn");
-        if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
-        btn.style.display = "block";
-        } else {
-        btn.style.display = "none";
-        }
-    }
-
-    // 點擊按鈕回到上方
-    function topFunction() {
-        document.body.scrollTop = 0;
-        document.documentElement.scrollTop = 0;
-    }
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
   </script>
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://cyl121.github.io/resume-website/zh/index.html" />
+  <link rel="alternate" hreflang="en" href="https://cyl121.github.io/resume-website/en/index.html" />
 </head>
 <body>
-  <button id="theme-toggle" class="theme-button floating-theme">🌙</button>
-  
-  <div class="logo-container">
-    <a href="index.html">
-      <img src="../img/logo.png" alt="Logo" class="logo-img">
-    </a>
-    <span class="logo-name">Yu Lang Chou</span>
-  </div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">YL</span>
+        <span>Yu-Lang Chou</span>
+      </a>
 
-  <header class="main-header">
+      <nav class="nav-links" id="navbar" aria-label="主導覽列">
+        <a href="index.html" class="active">首頁</a>
+        <a href="resume.html">履歷</a>
+        <a href="projects.html">作品集</a>
+        <a href="contact.html">聯絡</a>
+      </nav>
 
-    <!-- ✅ 漢堡按鈕 -->
-    <button class="menu-toggle" id="menu-toggle">☰</button>
-
-    <!-- ✅ 導覽列選單 -->
-    <nav class="navbar" id="navbar">
-      <a href="index.html">首頁</a>
-      <a href="resume.html">履歷</a>
-      <a href="projects.html">作品集</a>
-      <a href="contact.html">聯絡我</a>
-    </nav>
+      <div class="nav-actions">
+        <a href="../en/index.html" class="lang-switch" aria-label="Switch to English">
+          <span class="active">中</span>
+          <span class="sep">/</span>
+          <span>EN</span>
+        </a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切換深淺色主題" title="切換深淺色主題">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="開啟選單" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
   </header>
 
-  <section class="intro-section">
-    <h1>歡迎來到我的個人網站</h1>
-    <p id="typed-text" class="typed-text"></p>
-  </section>
+  <main>
+    <div class="container">
+      <section class="hero">
+        <div class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>開放 2027 AI / FinTech 實習機會</span>
+        </div>
 
-  <section class="skills">
-    <h2>技能專長</h2>
-    <div class="skill-icons">
-      <img src="../img/HTML.png" alt="HTML">
-      <img src="../img/CSS.png" alt="CSS">
-      <img src="../img/JavaScript.png" alt="JavaScript">
-      <img src="../img/Python.png" alt="Python">
+        <h1>周聿朗 <span class="name-sub">(Yu-Lang Chou)</span></h1>
+        <p class="hero-subtitle">資訊管理碩士生｜專注於 LLM、可驗證 RAG 與 FinTech AI 系統開發</p>
+
+        <div class="hero-actions">
+          <a href="projects.html" class="btn btn-primary">查看代表作 →</a>
+          <a href="resume.html" class="btn btn-secondary">瀏覽完整履歷</a>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-header">
+          <h2>關於我</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="card about-card">
+          <p>
+            目前就讀於朝陽科技大學資訊管理研究所，研究與開發聚焦於<strong>大型語言模型（LLM）可靠度控制</strong>、<strong>金融與 ESG 文件可驗證 RAG</strong> 以及<strong>多步驟金融計算 Agent 系統實作</strong>。
+          </p>
+          <p>
+            致力於結合選擇性預測（Selective Prediction）、混合檢索（BM25 + RRF）與嚴格逐字引用查核機制，壓低生成式 AI 在高風險金融數值場景中的幻覺與誤答率，目標投入 AI 與金融科技（FinTech）工程領域。
+          </p>
+        </div>
+      </section>
     </div>
-  </section>
+  </main>
 
-  <section class="about-section">
-    <h2>關於我</h2>
-    <p>
-      嗨，我是 Yu Lang Chou，目前就讀於朝陽科技大學資訊管理系，專注於前端開發與 AI 技術的學習。
-      我熱衷於將創意與技術結合，透過實作專案來提升自己，例如我已完成待辦清單系統、支付平台與 Kotlin App 等作品。
-    </p>
-    <p>
-      我的目標是成為一位能夠獨立開發與持續學習的軟體工程師，未來希望有機會前往日本或國際企業實習與工作，
-      並朝向大語言模型（LLM）與 RAG 技術方向發展。
-    </p>
-  </section>
-  
-  <footer>
-    <p>📧 Email: cyl.0121haha@gmail.com</p>
-    <p style="text-align:center; font-style:italic;">
-      本履歷網站網址：<br>
-      <a href="https://cyl121.github.io/resume-website/" target="_blank">
-        https://cyl121.github.io/resume-website/
-      </a>
-    </p>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 周聿朗 (Yu-Lang Chou)</span>
+      <div class="footer-links">
+        <a href="https://github.com/cyl121" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="contact.html">聯絡我</a>
+      </div>
+    </div>
   </footer>
 
-  <button onclick="topFunction()" id="topBtn" title="回到上方">⬆</button>
-  
   <script>
-    const toggleButton = document.getElementById("theme-toggle");
-
-    toggleButton.addEventListener("click", () => {
-      document.body.classList.toggle("dark-mode");
-      toggleButton.textContent = document.body.classList.contains("dark-mode") ? "☀️" : "🌙";
-    });
-  </script>
-
-  <script>
-    const text = "你好，我目前正在學習前端與 AI 應用開發。未來希望朝向軟體工程師發展！";
-    const typedTextElement = document.getElementById("typed-text");
-
-    let index = 0;
-    function typeCharacter() {
-      if (index < text.length) {
-        typedTextElement.textContent += text.charAt(index);
-        index++;
-        setTimeout(typeCharacter, 80); // 每 80ms 打一個字
+    (function () {
+      var themeBtn = document.getElementById("theme-toggle");
+      if (themeBtn) {
+        themeBtn.addEventListener("click", function () {
+          var current = document.documentElement.getAttribute("data-theme") || "dark";
+          var next = current === "dark" ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", next);
+          try {
+            localStorage.setItem("theme", next);
+          } catch (e) {}
+        });
       }
-    }
 
-    window.addEventListener("load", typeCharacter);
-  </script>
-
-  <script>
-    const menuToggle = document.getElementById("menu-toggle");
-    const navbar = document.getElementById("navbar");
-
-    if (menuToggle && navbar) {
-      menuToggle.addEventListener("click", () => {
-        navbar.classList.toggle("active");
-      });
-    }
+      var menuBtn = document.getElementById("menu-toggle");
+      var navbar = document.getElementById("navbar");
+      if (menuBtn && navbar) {
+        menuBtn.addEventListener("click", function () {
+          var isOpen = navbar.classList.toggle("active");
+          menuBtn.setAttribute("aria-expanded", String(isOpen));
+        });
+      }
+    })();
   </script>
 </body>
 </html>

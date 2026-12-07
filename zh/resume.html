@@ -3,145 +3,256 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>我的履歷</title>
-  <link rel="stylesheet" href="../style.css">
-  <link rel="alternate" hreflang="zh-Hant" href="https://cyl121.github.io/resume-website/resume.html" />
-  <link rel="alternate" hreflang="en" href="https://cyl121.github.io/resume-website/resume-en.html" />
-
+  <title>履歷｜周聿朗 (Yu-Lang Chou)</title>
   <script>
-    window.onscroll = function() {scrollFunction()};
-    function scrollFunction() {
-      const btn = document.getElementById("topBtn");
-      if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
-        btn.style.display = "block";
-      } else {
-        btn.style.display = "none";
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
       }
-    }
-    function topFunction() {
-      document.body.scrollTop = 0;
-      document.documentElement.scrollTop = 0;
-    }
+    })();
   </script>
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://cyl121.github.io/resume-website/zh/resume.html" />
+  <link rel="alternate" hreflang="en" href="https://cyl121.github.io/resume-website/en/resume.html" />
 </head>
 <body>
-  <button id="theme-toggle" class="theme-button floating-theme">🌙</button>
-  
-  <div class="logo-container">
-    <a href="index.html">
-      <img src="../img/logo.png" alt="Logo" class="logo-img">
-    </a>
-    <span class="logo-name">Yu Lang Chou</span>
-  </div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">YL</span>
+        <span>Yu-Lang Chou</span>
+      </a>
 
-  <header class="main-header">
+      <nav class="nav-links" id="navbar" aria-label="主導覽列">
+        <a href="index.html">首頁</a>
+        <a href="resume.html" class="active">履歷</a>
+        <a href="projects.html">作品集</a>
+        <a href="contact.html">聯絡</a>
+      </nav>
 
-    <!-- ✅ 漢堡按鈕 -->
-    <button class="menu-toggle" id="menu-toggle">☰</button>
-
-    <!-- ✅ 導覽列選單 -->
-    <nav class="navbar" id="navbar">
-      <a href="index.html">首頁</a>
-      <a href="resume.html">履歷</a>
-      <a href="projects.html">作品集</a>
-      <a href="contact.html">聯絡我</a>
-    </nav>
-  </header>
-
-  <!--內容段放這裡 -->
-  <section>
-    <h2>關於我</h2>
-    <p>
-      我是就讀於朝陽科技大學資訊管理系的學生，目前正積極學習前端開發與人工智慧應用。<br>
-      我的學習目標是進一步攻讀本校資管碩士，並申請日本會津大學雙聯碩士計畫。<br>
-      我希望未來能進入外商公司，專注於 LLM（大型語言模型）與 RAG（檢索式生成）相關的實作與研究。<br>
-      雖然目前程式與數學能力還在打底，但我樂於持續學習，逐步建立自己的實作與思考能力。
-    </p>
-  </section>
-
-  <section>
-  <h2>學歷與經歷</h2>
-    <ul class="timeline">
-      <li><strong>2022</strong> - 畢業於國立台南高級工業職業學校-電子科 </li>
-      <li><strong>2022</strong> - 就讀朝陽科技大學 資訊管理系</li>
-      <li><strong>2024</strong> - 開始學習前端與 AI 技術</li>
-      <li><strong>2026</strong> - 預計畢業，尋求前端實習</li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>技能專長</h2>
-    <div class="skills-container">
-      <div class="skill">
-        <span>HTML</span>
-        <div class="progress-bar">
-          <div class="progress" data-progress="90%">90%</div>
-        </div>
-      </div>
-      <div class="skill">
-        <span>CSS</span>
-        <div class="progress-bar">
-          <div class="progress" data-progress="85%">85%</div>
-        </div>
-      </div>
-      <div class="skill">
-        <span>JavaScript</span>
-        <div class="progress-bar">
-          <div class="progress" data-progress="75%">75%</div>
-        </div>
-      </div>
-      <div class="skill">
-        <span>Python</span>
-        <div class="progress-bar">
-          <div class="progress" data-progress="70%">70%</div>
-        </div>
+      <div class="nav-actions">
+        <a href="../en/resume.html" class="lang-switch" aria-label="Switch to English">
+          <span class="active">中</span>
+          <span class="sep">/</span>
+          <span>EN</span>
+        </a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切換深淺色主題" title="切換深淺色主題">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="開啟選單" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
       </div>
     </div>
-  </section>
+  </header>
 
-  <section class="download-resume">
-    <h2>下載履歷</h2>
-    <a href="./resume.pdf" download class="download-button">📄 下載 PDF 履歷</a>
-  </section>
+  <main>
+    <div class="container">
+      <div class="page-header">
+        <span class="page-eyebrow">CURRICULUM VITAE</span>
+        <h1>個人履歷</h1>
+        <p>學歷背景、碩士階段 LLM 可靠度與金融 Agent 研究、教學與競賽實績，以及技術能力清單。</p>
+      </div>
 
-  <footer>
-    <p>📧 Email: cyl.0121haha@gmail.com</p>
-    <p style="text-align:center; font-style:italic;">
-      本履歷網站網址：<br>
-      <a href="https://cyl121.github.io/resume-website/" target="_blank">https://cyl121.github.io/resume-website/</a>
-    </p>
+      <!-- 學歷 -->
+      <section class="section-block" style="margin-top: 0;">
+        <div class="section-header">
+          <h2>學歷</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="stack-list">
+          <div class="card edu-item">
+            <div class="edu-main">
+              <h3>朝陽科技大學 資訊管理研究所</h3>
+              <p>碩士（M.S. in Information Management）</p>
+            </div>
+            <span class="meta-date">預計 2027–2028 畢業</span>
+          </div>
+
+          <div class="card edu-item">
+            <div class="edu-main">
+              <h3>朝陽科技大學 資訊管理系</h3>
+              <p>學士（B.S. in Information Management）</p>
+            </div>
+            <span class="meta-date">2026 年 6 月畢業</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 碩士研究方向 -->
+      <section class="section-block">
+        <div class="section-header">
+          <h2>碩士研究方向</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="stack-list">
+          <article class="card research-card">
+            <div class="research-top">
+              <h3>研究一：金融／ESG 數值問答之可靠度控制</h3>
+              <span class="status-badge badge-final">已定稿</span>
+            </div>
+            <p>
+              建置「數字事實庫」作為第二意見，並訓練路由器（Router）實作選擇性預測以壓低錯答率。於 <span class="metric-chip">1,195 題</span> 測試中，在 <span class="metric-chip">2%</span> 錯誤上限下讓本地 <span class="metric-chip">8B</span> 模型（Qwen）僅出錯 <span class="metric-chip">0.92%</span> 並維持 <span class="metric-chip">75%</span> 回答率（遠優於同模型自我檢查的 <span class="metric-chip">0%</span> 覆蓋率）；現正進行 <span class="metric-chip">Qwen4-35B</span> 對照實驗。
+            </p>
+          </article>
+
+          <article class="card research-card">
+            <div class="research-top">
+              <h3>研究二：多步驟金融文件計算 Agent</h3>
+              <span class="status-badge badge-progress">進行中</span>
+            </div>
+            <p>
+              讓模型自主查詢事實庫、閱讀報告頁面與呼叫計算器解決跨表計算題，探討多步驟下的錯誤上限校準與陷阱題（錯誤前提、缺漏年度）防禦；已完成 <span class="metric-chip">298 題</span> 人工核對基準題庫與 Agent 實作。
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 教學、專題與競賽經歷 -->
+      <section class="section-block">
+        <div class="section-header">
+          <h2>教學、專題與競賽經歷</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <ul class="exp-list">
+          <li class="card exp-item">
+            <div class="exp-header">
+              <h3 class="exp-title">國科會計畫研究助教 &amp; 大學部程式設計課程助教</h3>
+            </div>
+          </li>
+
+          <li class="card exp-item">
+            <div class="exp-header">
+              <h3 class="exp-title">玉山金控《2026 Agent 基金經理人：打造你的最佳 ETF 投資組合》</h3>
+              <span class="meta-date">2026</span>
+            </div>
+            <p class="exp-desc">
+              總排名 <span class="metric-chip">#89</span>／學生組第 <span class="metric-chip">73 名</span>（共 346 隊，前 21%）。
+            </p>
+          </li>
+
+          <li class="card exp-item">
+            <div class="exp-header">
+              <h3 class="exp-title">玉山銀行人工智慧公開挑戰賽 2024 冬季賽</h3>
+              <span class="meta-date">2024/11</span>
+            </div>
+            <p class="exp-desc">
+              完賽認證（<span class="metric-chip">142 / 218 名</span>）。
+            </p>
+          </li>
+
+          <li class="card exp-item">
+            <div class="exp-header">
+              <h3 class="exp-title">2024 Fun AI Camp 研習</h3>
+              <span class="meta-date">2024</span>
+            </div>
+          </li>
+
+          <li class="card exp-item">
+            <div class="exp-header">
+              <h3 class="exp-title">大學畢業專題：基於腦機介面之 SSVEP 腦波智慧控制系統</h3>
+            </div>
+            <p class="exp-desc">
+              與台灣半導體研究中心（TSRI）產學合作，針對癱瘓、中風等臥床行動不便患者設計天花板低光源恆亮注視情境，成功訓練兩套高準確率腦波辨識模型支援五項遠距控制，並將模型交付中心進行晶片化整合。
+            </p>
+            <a href="https://youtu.be/UbJ-waKNPrg" target="_blank" rel="noopener noreferrer" class="inline-link">觀看專題 Demo 影片 ↗</a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 技能專長 -->
+      <section class="section-block">
+        <div class="section-header">
+          <h2>技能專長</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="skill-groups">
+          <div class="card skill-group">
+            <h3>AI / LLM 研究與應用</h3>
+            <div class="pill-list">
+              <span class="skill-pill">RAG 系統架構</span>
+              <span class="skill-pill">Hybrid Search（BM25 + RRF）</span>
+              <span class="skill-pill">本地開源 LLM 推論（Qwen）</span>
+              <span class="skill-pill">選擇性預測與路由機制（Selective Prediction）</span>
+              <span class="skill-pill">多步驟 Agent 與工具呼叫</span>
+              <span class="skill-pill">防幻覺與引用查核</span>
+              <span class="skill-pill">Gemini API</span>
+              <span class="skill-pill">Structured Outputs</span>
+            </div>
+          </div>
+
+          <div class="card skill-group">
+            <h3>後端與工程</h3>
+            <div class="pill-list">
+              <span class="skill-pill">Python</span>
+              <span class="skill-pill">FastAPI</span>
+              <span class="skill-pill">Git / GitHub Actions</span>
+              <span class="skill-pill">LaTeX</span>
+            </div>
+          </div>
+
+          <div class="card skill-group">
+            <h3>前端</h3>
+            <div class="pill-list">
+              <span class="skill-pill">HTML</span>
+              <span class="skill-pill">CSS</span>
+              <span class="skill-pill">Tailwind CSS</span>
+              <span class="skill-pill">JavaScript</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 周聿朗 (Yu-Lang Chou)</span>
+      <div class="footer-links">
+        <a href="https://github.com/cyl121" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="contact.html">聯絡我</a>
+      </div>
+    </div>
   </footer>
 
-  <button onclick="topFunction()" id="topBtn" title="回到上方">⬆</button>
-
   <script>
-  window.addEventListener("load", function () {
-    const progressBars = document.querySelectorAll(".progress");
-    progressBars.forEach(bar => {
-      const value = bar.getAttribute("data-progress");
-      bar.style.width = value;
-    });
-  });
-</script>
+    (function () {
+      var themeBtn = document.getElementById("theme-toggle");
+      if (themeBtn) {
+        themeBtn.addEventListener("click", function () {
+          var current = document.documentElement.getAttribute("data-theme") || "dark";
+          var next = current === "dark" ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", next);
+          try {
+            localStorage.setItem("theme", next);
+          } catch (e) {}
+        });
+      }
 
-<script>
-    const toggleButton = document.getElementById("theme-toggle");
-
-    toggleButton.addEventListener("click", () => {
-      document.body.classList.toggle("dark-mode");
-      toggleButton.textContent = document.body.classList.contains("dark-mode") ? "☀️" : "🌙";
-    });
-  </script>
-
-  <script>
-    const menuToggle = document.getElementById("menu-toggle");
-    const navbar = document.getElementById("navbar");
-
-    if (menuToggle && navbar) {
-      menuToggle.addEventListener("click", () => {
-        navbar.classList.toggle("active");
-      });
-    }
+      var menuBtn = document.getElementById("menu-toggle");
+      var navbar = document.getElementById("navbar");
+      if (menuBtn && navbar) {
+        menuBtn.addEventListener("click", function () {
+          var isOpen = navbar.classList.toggle("active");
+          menuBtn.setAttribute("aria-expanded", String(isOpen));
+        });
+      }
+    })();
   </script>
 </body>
 </html>

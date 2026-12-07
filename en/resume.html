@@ -1,104 +1,258 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Resume</title>
-  <link rel="stylesheet" href="../style.css">
-  <link rel="alternate" hreflang="zh-Hant" href="https://cyl121.github.io/resume-website/resume.html" />
-  <link rel="alternate" hreflang="en" href="https://cyl121.github.io/resume-website/resume-en.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume | Yu-Lang Chou</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://cyl121.github.io/resume-website/zh/resume.html" />
+  <link rel="alternate" hreflang="en" href="https://cyl121.github.io/resume-website/en/resume.html" />
 </head>
 <body>
-  <button id="theme-toggle" class="theme-button floating-theme">🌙</button>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">YL</span>
+        <span>Yu-Lang Chou</span>
+      </a>
 
-  <div class="logo-container">
-    <a href="index.html">
-      <img src="../img/logo.png" alt="Logo" class="logo-img">
-    </a>
-    <span class="logo-name">Yu Lang Chou</span>
-  </div>
-  
-  <header class="main-header">
-    <button class="menu-toggle" id="menu-toggle">☰</button>
-    <nav class="navbar" id="navbar">
-      <a href="index.html">Home</a>
-      <a href="resume.html">Resume</a>
-      <a href="projects.html">Projects</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-  </header>
+      <nav class="nav-links" id="navbar" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="resume.html" class="active">Resume</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
+      </nav>
 
-  <section class="resume-section">
-    <h2>Education</h2>
-    <ul class="timeline">
-      <li>🎓 Chaoyang University of Technology - Department of Information Management</li>
-    </ul>
-  </section>
-
-  <section class="skills-section">
-    <h2>Technical Skills</h2>
-    <div class="skills-container">
-      <div class="skill">
-        <span>HTML/CSS</span>
-        <div class="progress-bar"><div class="progress" style="width: 85%;">85%</div></div>
-      </div>
-      <div class="skill">
-        <span>JavaScript</span>
-        <div class="progress-bar"><div class="progress" style="width: 75%;">75%</div></div>
-      </div>
-      <div class="skill">
-        <span>Python</span>
-        <div class="progress-bar"><div class="progress" style="width: 70%;">70%</div></div>
-      </div>
-      <div class="skill">
-        <span>Node.js + MySQL</span>
-        <div class="progress-bar"><div class="progress" style="width: 65%;">65%</div></div>
+      <div class="nav-actions">
+        <a href="../zh/resume.html" class="lang-switch" aria-label="切換至中文">
+          <span>中</span>
+          <span class="sep">/</span>
+          <span class="active">EN</span>
+        </a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle color theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
       </div>
     </div>
-  </section>
+  </header>
 
-  <section class="about-section">
-    <h2>About Me</h2>
-    <p>
-      Hello, I'm Yu Lang Chou. I'm currently studying Information Management at Chaoyang University of Technology. I am passionate about front-end development and AI applications.
-    </p>
-    <p>
-      I enjoy combining creativity and technology to build meaningful projects. I've developed systems including a todo manager, a payment platform, and a Kotlin-based mobile app.
-      My future goal is to work in Japan or at a global tech company, particularly focusing on LLM (Large Language Models) and RAG (Retrieval-Augmented Generation) technologies.
-    </p>
-  </section>
+  <main>
+    <div class="container">
+      <div class="page-header">
+        <span class="page-eyebrow">CURRICULUM VITAE</span>
+        <h1>Resume</h1>
+        <p>Education, graduate research on LLM reliability and financial calculation agents, teaching &amp; competition experience, and technical skills.</p>
+      </div>
 
-  <section class="download-resume">
-    <h2>Download Resume</h2>
-    <a href="./resume.pdf" download class="download-button">📄 Download PDF Resume</a>
-  </section>
+      <!-- Education -->
+      <section class="section-block" style="margin-top: 0;">
+        <div class="section-header">
+          <h2>Education</h2>
+          <div class="section-line"></div>
+        </div>
 
-  <footer>
-    <p>📧 Email: cyl.0121haha@gmail.com</p>
+        <div class="stack-list">
+          <div class="card edu-item">
+            <div class="edu-main">
+              <h3>Chaoyang University of Technology</h3>
+              <p>M.S. in Information Management</p>
+            </div>
+            <span class="meta-date">Expected 2027–2028</span>
+          </div>
+
+          <div class="card edu-item">
+            <div class="edu-main">
+              <h3>Chaoyang University of Technology</h3>
+              <p>B.S. in Information Management</p>
+            </div>
+            <span class="meta-date">Graduated June 2026</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Master's Research -->
+      <section class="section-block">
+        <div class="section-header">
+          <h2>Master's Research</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="stack-list">
+          <article class="card research-card">
+            <div class="research-top">
+              <h3>Study 1: Reliability Control for Financial &amp; ESG Numerical QA</h3>
+              <span class="status-badge badge-final">Finalized</span>
+            </div>
+            <p>
+              Constructed a structured "Numerical Fact Store" as a second-opinion verifier and trained a Router for selective prediction to bound error rates. Across <span class="metric-chip">1,195</span> test queries under a <span class="metric-chip">2%</span> risk cap, a local <span class="metric-chip">8B</span> model (Qwen) achieved a <span class="metric-chip">0.92%</span> error rate while maintaining <span class="metric-chip">75%</span> coverage (far outperforming same-model self-verification at <span class="metric-chip">0%</span> coverage); comparative experiments on <span class="metric-chip">Qwen4-35B</span> are currently underway.
+            </p>
+          </article>
+
+          <article class="card research-card">
+            <div class="research-top">
+              <h3>Study 2: Multi-Step Financial Document Calculation Agent</h3>
+              <span class="status-badge badge-progress">In Progress</span>
+            </div>
+            <p>
+              Designed an autonomous agent that queries the fact store, reads report pages, and invokes a calculator tool to solve cross-table financial calculations. Investigates multi-step risk-cap calibration and defenses against trap queries (false premises, missing fiscal years); completed a <span class="metric-chip">298-question</span> human-verified benchmark and agent implementation.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Teaching, Capstone & Competitions -->
+      <section class="section-block">
+        <div class="section-header">
+          <h2>Teaching, Capstone &amp; Competitions</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <ul class="exp-list">
+          <li class="card exp-item">
+            <div class="exp-header">
+              <h3 class="exp-title">NSTC Research Project Assistant &amp; Undergraduate Programming Teaching Assistant</h3>
+            </div>
+          </li>
+
+          <li class="card exp-item">
+            <div class="exp-header">
+              <h3 class="exp-title">E.SUN Financial Holding "2026 Agent Fund Manager: Build Your Optimal ETF Portfolio"</h3>
+              <span class="meta-date">2026</span>
+            </div>
+            <p class="exp-desc">
+              Overall Rank <span class="metric-chip">#89</span> / Student Division <span class="metric-chip">#73</span> (out of 346 teams, Top 21%).
+            </p>
+          </li>
+
+          <li class="card exp-item">
+            <div class="exp-header">
+              <h3 class="exp-title">E.SUN Bank AI Open Challenge (2024 Winter)</h3>
+              <span class="meta-date">Nov 2024</span>
+            </div>
+            <p class="exp-desc">
+              Completion Certificate (Rank <span class="metric-chip">142 / 218</span>).
+            </p>
+          </li>
+
+          <li class="card exp-item">
+            <div class="exp-header">
+              <h3 class="exp-title">2024 Fun AI Camp</h3>
+              <span class="meta-date">2024</span>
+            </div>
+          </li>
+
+          <li class="card exp-item">
+            <div class="exp-header">
+              <h3 class="exp-title">Undergraduate Capstone: BCI-Based SSVEP Brainwave Smart Control System</h3>
+            </div>
+            <p class="exp-desc">
+              Industry-academia collaboration with the Taiwan Semiconductor Research Institute (TSRI); designed a ceiling-mounted low-luminance gaze control scenario for bedridden and mobility-impaired patients, training two high-accuracy EEG models for five remote control functions and delivering them for downstream IC chip integration.
+            </p>
+            <a href="https://youtu.be/UbJ-waKNPrg" target="_blank" rel="noopener noreferrer" class="inline-link">Watch Demo Video ↗</a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Technical Skills -->
+      <section class="section-block">
+        <div class="section-header">
+          <h2>Technical Skills</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="skill-groups">
+          <div class="card skill-group">
+            <h3>AI / LLM Research &amp; Applications</h3>
+            <div class="pill-list">
+              <span class="skill-pill">RAG Architecture</span>
+              <span class="skill-pill">Hybrid Search (BM25 + RRF)</span>
+              <span class="skill-pill">Local Open-Source LLM Inference (Qwen)</span>
+              <span class="skill-pill">Selective Prediction &amp; Routing</span>
+              <span class="skill-pill">Multi-Step Agents &amp; Tool Calling</span>
+              <span class="skill-pill">Anti-Hallucination &amp; Citation Verification</span>
+              <span class="skill-pill">Gemini API</span>
+              <span class="skill-pill">Structured Outputs</span>
+            </div>
+          </div>
+
+          <div class="card skill-group">
+            <h3>Backend &amp; Engineering</h3>
+            <div class="pill-list">
+              <span class="skill-pill">Python</span>
+              <span class="skill-pill">FastAPI</span>
+              <span class="skill-pill">Git / GitHub Actions</span>
+              <span class="skill-pill">LaTeX</span>
+            </div>
+          </div>
+
+          <div class="card skill-group">
+            <h3>Frontend</h3>
+            <div class="pill-list">
+              <span class="skill-pill">HTML</span>
+              <span class="skill-pill">CSS</span>
+              <span class="skill-pill">Tailwind CSS</span>
+              <span class="skill-pill">JavaScript</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Yu-Lang Chou</span>
+      <div class="footer-links">
+        <a href="https://github.com/cyl121" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
   </footer>
 
-  <button onclick="topFunction()" id="topBtn" title="Back to Top">⬆</button>
-
   <script>
-    const toggleButton = document.getElementById("theme-toggle");
-    toggleButton.addEventListener("click", () => {
-      document.body.classList.toggle("dark-mode");
-      toggleButton.textContent = document.body.classList.contains("dark-mode") ? "☀️" : "🌙";
-    });
+    (function () {
+      var themeBtn = document.getElementById("theme-toggle");
+      if (themeBtn) {
+        themeBtn.addEventListener("click", function () {
+          var current = document.documentElement.getAttribute("data-theme") || "dark";
+          var next = current === "dark" ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", next);
+          try {
+            localStorage.setItem("theme", next);
+          } catch (e) {}
+        });
+      }
 
-    const menuToggle = document.getElementById("menu-toggle");
-    const navbar = document.getElementById("navbar");
-    if (menuToggle && navbar) {
-      menuToggle.addEventListener("click", () => {
-        navbar.classList.toggle("active");
-      });
-    }
-
-    function topFunction() {
-      document.body.scrollTop = 0;
-      document.documentElement.scrollTop = 0;
-    }
+      var menuBtn = document.getElementById("menu-toggle");
+      var navbar = document.getElementById("navbar");
+      if (menuBtn && navbar) {
+        menuBtn.addEventListener("click", function () {
+          var isOpen = navbar.classList.toggle("active");
+          menuBtn.setAttribute("aria-expanded", String(isOpen));
+        });
+      }
+    })();
   </script>
 </body>
 </html>

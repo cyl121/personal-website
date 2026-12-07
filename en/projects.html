@@ -1,128 +1,147 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Projects</title>
-  <link rel="stylesheet" href="../style.css">
-  <link rel="alternate" hreflang="zh-Hant" href="https://cyl121.github.io/resume-website/projects.html" />
-  <link rel="alternate" hreflang="en" href="https://cyl121.github.io/resume-website/projects-en.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects | Yu-Lang Chou</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://cyl121.github.io/resume-website/zh/projects.html" />
+  <link rel="alternate" hreflang="en" href="https://cyl121.github.io/resume-website/en/projects.html" />
 </head>
 <body>
-  <button id="theme-toggle" class="theme-button floating-theme">🌙</button>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">YL</span>
+        <span>Yu-Lang Chou</span>
+      </a>
 
-  <div class="logo-container">
-    <a href="index.html">
-      <img src="../img/logo.png" alt="Logo" class="logo-img">
-    </a>
-    <span class="logo-name">Yu Lang Chou</span>
-  </div>
+      <nav class="nav-links" id="navbar" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="resume.html">Resume</a>
+        <a href="projects.html" class="active">Projects</a>
+        <a href="contact.html">Contact</a>
+      </nav>
 
-  <header class="main-header">
-    <button class="menu-toggle" id="menu-toggle">☰</button>
-    <nav class="navbar" id="navbar">
-      <a href="index.html">Home</a>
-      <a href="resume.html">Resume</a>
-      <a href="projects.html">Projects</a>
-      <a href="contact.html">Contact</a>
-    </nav>
+      <div class="nav-actions">
+        <a href="../zh/projects.html" class="lang-switch" aria-label="切換至中文">
+          <span>中</span>
+          <span class="sep">/</span>
+          <span class="active">EN</span>
+        </a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle color theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
   </header>
 
-  <section class="projects-section">
-    <h2>My Projects</h2>
+  <main>
+    <div class="container">
+      <div class="page-header">
+        <span class="page-eyebrow">FEATURED PROJECT</span>
+        <h1>Featured Project</h1>
+        <p>End-to-end engineering of a verifiable Retrieval-Augmented Generation (RAG) system for financial and ESG disclosures.</p>
+      </div>
 
-    <div class="filter-buttons">
-      <button onclick="filterProjects('all')">All</button>
-      <button onclick="filterProjects('frontend')">Frontend</button>
-      <button onclick="filterProjects('backend')">Fullstack / Backend</button>
-      <button onclick="filterProjects('app')">App</button>
-      <button onclick="filterProjects('llm')">LLM / AI</button>
-    </div>
-
-    <div class="projects-grid">
-      <div class="project-card llm backend">
-        <img src="../img/project5.svg" alt="Verifiable ESG &amp; Financial Q&amp;A System (esg-financial-rag)">
-        <h3>Verifiable ESG &amp; Financial Q&amp;A System (esg-financial-rag)</h3>
-        <div class="project-tags">
-          <span class="tech-tag">Python</span>
-          <span class="tech-tag">FastAPI</span>
-          <span class="tech-tag">Gemini API</span>
-          <span class="tech-tag">BM25 + RRF</span>
-          <span class="tech-tag">Pydantic</span>
-          <span class="tech-tag">Tailwind CSS</span>
-          <span class="tech-tag">GitHub Actions</span>
+      <article class="featured-card">
+        <div class="featured-media">
+          <img src="../img/project5.svg" alt="Verifiable ESG &amp; Financial Q&amp;A System (esg-financial-rag)" />
         </div>
-        <p class="project-desc">Implements BM25 + gemini-embedding-2 hybrid retrieval (RRF) with 429 rate-limit backoff retry for ESG &amp; financial data; uses gemini-3.8-flash structured outputs and verbatim citation verification to prevent hallucinations; features a light/dark FinTech UI with 10 offline automated tests and GitHub Actions CI.</p>
-        <a href="https://github.com/cyl121/esg-financial-rag" target="_blank">View →</a>
-      </div>
 
-      <div class="project-card frontend">
-        <img src="../img/project1.png" alt="Resume Website">
-        <h3>Resume Website</h3>
-        <p>A personal website built with HTML, CSS, and JS to showcase my profile.</p>
-        <a href="https://cyl121.github.io/resume-website/" target="_blank">View →</a>
-      </div>
+        <div class="featured-body">
+          <span class="featured-kicker">FEATURED PROJECT · FINTECH RAG</span>
+          <h2>Verifiable ESG &amp; Financial Q&amp;A System (esg-financial-rag)</h2>
+          <p class="featured-lead">
+            A production-oriented verifiable Q&amp;A system for high-stakes ESG and financial reporting, combining hybrid retrieval, structured outputs, and verbatim citation verification to prevent hallucinations.
+          </p>
 
-      <div class="project-card frontend backend">
-        <img src="../img/project2.png" alt="Payment System">
-        <h3>Simple Payment System</h3>
-        <p>A website built with Node.js + MySQL and HTML/CSS/JS for merchant-user payment interaction.</p>
-        <a href="https://github.com/cyl121/payment-system" target="_blank">View →</a>
-      </div>
+          <ul class="highlight-list">
+            <li>
+              <strong>Hybrid Retrieval &amp; Rate-Limit Resilience</strong>: Implements <span class="metric-chip">BM25</span> + <span class="metric-chip">gemini-embedding-2</span> hybrid retrieval (RRF) over ESG and financial data with backoff retry handling for <span class="metric-chip">429</span> rate limits.
+            </li>
+            <li>
+              <strong>Structured Outputs &amp; Anti-Hallucination</strong>: Uses <span class="metric-chip">gemini-3.8-flash</span> Structured Outputs paired with verbatim citation verification to ensure every claim traces directly to source report passages.
+            </li>
+            <li>
+              <strong>Dual-Theme FinTech UI &amp; Automated CI</strong>: Features a light/dark FinTech web interface backed by <span class="metric-chip">10</span> offline automated tests and a GitHub Actions CI pipeline.
+            </li>
+          </ul>
 
-      <div class="project-card app">
-        <img src="../img/project3.png" alt="Festival Guess App">
-        <h3>Festival Guess App</h3>
-        <p>An Android App built with Kotlin to guess Chinese festival clues and practice UI layouts.</p>
-        <a href="https://github.com/cyl121/festival-guess" target="_blank">View →</a>
-      </div>
+          <div class="pill-list featured-tags">
+            <span class="skill-pill">Python</span>
+            <span class="skill-pill">FastAPI</span>
+            <span class="skill-pill">Gemini API</span>
+            <span class="skill-pill">BM25 + RRF</span>
+            <span class="skill-pill">Structured Outputs</span>
+            <span class="skill-pill">Tailwind CSS</span>
+            <span class="skill-pill">GitHub Actions</span>
+          </div>
 
-      <div class="project-card backend llm">
-        <img src="../img/project4.png" alt="Todo List">
-        <h3>Todo List</h3>
-        <p>A fullstack todo list manager using Node.js + MySQL with front-end interface.</p>
-        <a href="https://github.com/cyl121/todo-fullstack" target="_blank">View →</a>
+          <div class="featured-actions">
+            <a href="https://github.com/cyl121/esg-financial-rag" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              View on GitHub ↗
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Yu-Lang Chou</span>
+      <div class="footer-links">
+        <a href="https://github.com/cyl121" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="contact.html">Contact</a>
       </div>
     </div>
-  </section>
-
-  <footer>
-    <p>📧 Email: cyl.0121haha@gmail.com</p>
   </footer>
 
-  <button onclick="topFunction()" id="topBtn" title="Back to Top">⬆</button>
-
   <script>
-    function filterProjects(category) {
-      const cards = document.querySelectorAll('.project-card');
-      cards.forEach(card => {
-        if (category === 'all' || card.classList.contains(category)) {
-          card.style.display = 'block';
-        } else {
-          card.style.display = 'none';
-        }
-      });
-    }
+    (function () {
+      var themeBtn = document.getElementById("theme-toggle");
+      if (themeBtn) {
+        themeBtn.addEventListener("click", function () {
+          var current = document.documentElement.getAttribute("data-theme") || "dark";
+          var next = current === "dark" ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", next);
+          try {
+            localStorage.setItem("theme", next);
+          } catch (e) {}
+        });
+      }
 
-    const toggleButton = document.getElementById("theme-toggle");
-    toggleButton.addEventListener("click", () => {
-      document.body.classList.toggle("dark-mode");
-      toggleButton.textContent = document.body.classList.contains("dark-mode") ? "☀️" : "🌙";
-    });
-
-    const menuToggle = document.getElementById("menu-toggle");
-    const navbar = document.getElementById("navbar");
-    if (menuToggle && navbar) {
-      menuToggle.addEventListener("click", () => {
-        navbar.classList.toggle("active");
-      });
-    }
-
-    function topFunction() {
-      document.body.scrollTop = 0;
-      document.documentElement.scrollTop = 0;
-    }
+      var menuBtn = document.getElementById("menu-toggle");
+      var navbar = document.getElementById("navbar");
+      if (menuBtn && navbar) {
+        menuBtn.addEventListener("click", function () {
+          var isOpen = navbar.classList.toggle("active");
+          menuBtn.setAttribute("aria-expanded", String(isOpen));
+        });
+      }
+    })();
   </script>
 </body>
 </html>
