@@ -597,6 +597,37 @@ body.dark-mode .filter-buttons button:hover {
   }
 }
 
+/* 專案技術標籤與重點描述 */
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.tech-tag {
+  background-color: #e0f7fa;
+  color: #00796b;
+  font-size: 0.78rem;
+  font-weight: bold;
+  padding: 3px 9px;
+  border-radius: 12px;
+}
+
+body.dark-mode .tech-tag {
+  background-color: #1f3a3d;
+  color: #80cbc4;
+  border: 1px solid #26a69a;
+}
+
+.project-card p.project-desc {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  text-align: left;
+  margin: 10px 0;
+}
+
 
 
 

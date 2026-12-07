@@ -58,9 +58,26 @@
     <button onclick="filterProjects('frontend')">前端作品</button>
     <button onclick="filterProjects('backend')">全端作品</button>
     <button onclick="filterProjects('app')">APP 開發</button>
+    <button onclick="filterProjects('llm')">LLM 專案</button>
   </div>
 
   <div class="projects-grid">
+    <div class="project-card llm backend">
+      <img src="../img/project5.svg" alt="ESG 與財報可驗證問答系統（esg-financial-rag）">
+      <h3>ESG 與財報可驗證問答系統（esg-financial-rag）</h3>
+      <div class="project-tags">
+        <span class="tech-tag">Python</span>
+        <span class="tech-tag">FastAPI</span>
+        <span class="tech-tag">Gemini API</span>
+        <span class="tech-tag">BM25 + RRF</span>
+        <span class="tech-tag">Pydantic</span>
+        <span class="tech-tag">Tailwind CSS</span>
+        <span class="tech-tag">GitHub Actions</span>
+      </div>
+      <p class="project-desc">針對 ESG 與財報數據實作 BM25 + gemini-embedding-2 混合檢索（RRF）與 429 限流退避重試；採用 gemini-3.8-flash 結構化輸出與逐字引用查核防幻覺；打造日夜雙模式 FinTech 介面，並具備 10 項離線自動化測試與 GitHub Actions CI。</p>
+      <a href="https://github.com/cyl121/esg-financial-rag" target="_blank">前往查看 →</a>
+    </div>
+
     <div class="project-card frontend">
       <img src="../img/project1.png" alt="我的履歷網站">
       <h3>我的履歷網站</h3>
