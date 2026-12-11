@@ -78,7 +78,7 @@
                 data-default-label="一鍵複製"
                 data-copied-label="已複製 ✓"
               >一鍵複製</button>
-              <a href="mailto:cyl.0121haha@gmail.com" class="text-link text-link-muted">寄信 ↗</a>
+              <a id="send-email-link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=cyl.0121haha@gmail.com" target="_blank" rel="noopener noreferrer" class="text-link text-link-muted">寄信 ↗</a>
             </div>
           </div>
 
@@ -110,6 +110,13 @@
     (function () {
       var yEl = document.getElementById("copyright-year");
       if (yEl) yEl.textContent = new Date().getFullYear();
+
+      var mailLink = document.getElementById("send-email-link");
+      if (mailLink && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+        mailLink.setAttribute("href", "mailto:cyl.0121haha@gmail.com");
+        mailLink.removeAttribute("target");
+        mailLink.removeAttribute("rel");
+      }
 
       var themeBtn = document.getElementById("theme-toggle");
       if (themeBtn) {
