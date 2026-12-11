@@ -2,7 +2,7 @@
 
 朝陽科技大學資訊管理研究所碩士生，專注於 **LLM 可靠度控制**、**可驗證 RAG（Retrieval-Augmented Generation）** 與 **FinTech AI 系統開發**。本專案為純靜態、零框架的繁體中文／英文雙語個人履歷與研究展示網站，部署於 GitHub Pages。
 
-- **線上網站**：[https://cyl121.github.io/resume-website/](https://cyl121.github.io/resume-website/)
+- **線上網站**：[https://cyl121.github.io/personal-website/](https://cyl121.github.io/personal-website/)
 - **精選代表作**：[esg-financial-rag（ESG 與財報可驗證問答系統）](https://github.com/cyl121/esg-financial-rag)
 
 ---
@@ -20,7 +20,7 @@
 ## 專案目錄結構
 
 ```text
-resume-website/
+personal-website/
 ├── index.html          # 根目錄入口，直接導向 zh/index.html
 ├── style.css           # 共用極簡紀實風設計系統（深／淺色變數、微互動與 RWD）
 ├── README.md           # 專案說明文件
