@@ -21,100 +21,140 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="brand">
-        <span class="brand-mark">YL</span>
-        <span>Yu-Lang Chou</span>
-      </a>
+      <a href="index.html" class="brand">周聿朗</a>
 
-      <nav class="nav-links" id="navbar" aria-label="主導覽列">
-        <a href="index.html">首頁</a>
-        <a href="resume.html">履歷</a>
-        <a href="projects.html" class="active">作品集</a>
-        <a href="contact.html">聯絡</a>
-      </nav>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="主導覽列">
+          <a href="index.html">首頁</a>
+          <a href="resume.html">履歷</a>
+          <a href="projects.html" class="active">作品集</a>
+          <a href="contact.html">聯絡</a>
+        </nav>
 
-      <div class="nav-actions">
-        <a href="../en/projects.html" class="lang-switch" aria-label="Switch to English">
-          <span class="active">中</span>
-          <span class="sep">/</span>
-          <span>EN</span>
-        </a>
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切換深淺色主題" title="切換深淺色主題">
-          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
-          </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
-        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="開啟選單" aria-expanded="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 7h16M4 12h16M4 17h16"></path>
-          </svg>
-        </button>
+        <span class="nav-divider" aria-hidden="true"></span>
+
+        <div class="nav-controls">
+          <a href="../en/projects.html" class="lang-switch" aria-label="Switch to English">
+            <span class="active">中</span><span class="sep">/</span><span>EN</span>
+          </a>
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切換深淺色主題" title="切換深淺色主題">
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
   </header>
 
   <main>
-    <div class="container">
-      <div class="page-header">
-        <span class="page-eyebrow">FEATURED PROJECT</span>
-        <h1>精選代表作</h1>
-        <p>聚焦於金融與 ESG 文件的可驗證檢索增強生成（Verifiable RAG）系統工程實作。</p>
-      </div>
+    <div class="container stagger">
+      <section class="page-head">
+        <h1>ESG 與財報可驗證問答系統</h1>
+        <p>面向金融與 ESG 永續報告的可驗證 RAG 管線，結合混合檢索、結構化輸出與原文逐字引用查核防範幻覺。</p>
 
-      <article class="featured-card">
-        <div class="featured-media">
-          <img src="../img/project5.svg" alt="ESG 與財報可驗證問答系統（esg-financial-rag）" />
+        <div class="project-meta-line">
+          <span class="project-stack-text">Python · FastAPI · Gemini API · BM25 + RRF · Structured Outputs · Tailwind CSS · GitHub Actions</span>
+          <a href="https://github.com/cyl121/esg-financial-rag" target="_blank" rel="noopener noreferrer" class="text-link">GitHub 原始碼 ↗</a>
         </div>
+      </section>
 
-        <div class="featured-body">
-          <span class="featured-kicker">FEATURED PROJECT · FINTECH RAG</span>
-          <h2>ESG 與財報可驗證問答系統（esg-financial-rag）</h2>
-          <p class="featured-lead">
-            面向高精確度金融與 ESG 揭露資料設計的端到端可驗證問答系統，結合混合檢索、結構化輸出與逐字引用查核防範大型語言模型幻覺。
-          </p>
-
-          <ul class="highlight-list">
-            <li>
-              <strong>混合檢索與限流韌性</strong>：針對 ESG 與財報數據實作 <span class="metric-chip">BM25</span> + <span class="metric-chip">gemini-embedding-2</span> 混合檢索（RRF），並內建 <span class="metric-chip">429</span> 限流退避重試機制確保服務穩定。
-            </li>
-            <li>
-              <strong>結構化輸出與防幻覺查核</strong>：採用 <span class="metric-chip">gemini-3.8-flash</span> 結構化輸出（Structured Outputs）與逐字引用查核（Verbatim Citation Verification），確保每一筆回答皆可追溯至原始報告段落。
-            </li>
-            <li>
-              <strong>日夜雙模式 FinTech 介面與自動化 CI</strong>：打造日夜雙模式 FinTech 互動介面，並具備 <span class="metric-chip">10 項</span> 離線自動化測試與 GitHub Actions CI 驗證流程。
-            </li>
-          </ul>
-
-          <div class="pill-list featured-tags">
-            <span class="skill-pill">Python</span>
-            <span class="skill-pill">FastAPI</span>
-            <span class="skill-pill">Gemini API</span>
-            <span class="skill-pill">BM25 + RRF</span>
-            <span class="skill-pill">Structured Outputs</span>
-            <span class="skill-pill">Tailwind CSS</span>
-            <span class="skill-pill">GitHub Actions</span>
+      <!-- 互動式 RAG 檢索與引用查核預覽器 -->
+      <section aria-label="可驗證 RAG 管線互動預覽">
+        <div class="inspector" id="rag-inspector">
+          <div class="inspector-bar">
+            <span class="inspector-title">esg-financial-rag · pipeline trace</span>
+            <div class="inspector-tabs" role="tablist" aria-label="範例查詢切換">
+              <button type="button" class="inspector-tab active" role="tab" aria-selected="true" data-case="0">01 碳排查核</button>
+              <button type="button" class="inspector-tab" role="tab" aria-selected="false" data-case="1">02 財報毛利率</button>
+              <button type="button" class="inspector-tab" role="tab" aria-selected="false" data-case="2">03 未揭露拒答</button>
+            </div>
           </div>
 
-          <div class="featured-actions">
-            <a href="https://github.com/cyl121/esg-financial-rag" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-              前往 GitHub 專案 ↗
-            </a>
+          <div class="inspector-body" id="inspector-body">
+            <div class="trace-query">
+              <span class="trace-query-prefix">QUERY</span>
+              <span id="trace-query-text">請問 2024 年度範疇一與範疇二溫室氣體排放量合計為多少公噸 CO₂e？</span>
+            </div>
+
+            <div class="trace-stage">
+              <div class="trace-stage-head">
+                <span>01 / Hybrid Retrieval (BM25 + gemini-embedding-2 · RRF)</span>
+                <span id="trace-retrieval-meta">rrf=0.0325 · 429 retry=0</span>
+              </div>
+              <div class="trace-code" id="trace-retrieval-code"></div>
+            </div>
+
+            <div class="trace-stage">
+              <div class="trace-stage-head">
+                <span>02 / Structured Output (gemini-3.8-flash)</span>
+                <span id="trace-output-meta">schema=verified_qa</span>
+              </div>
+              <div class="trace-quote" id="trace-output-box"></div>
+            </div>
+
+            <div class="verify-row">
+              <span class="verify-badge is-verified" id="trace-verify-badge">
+                <span class="verify-dot" aria-hidden="true"></span>
+                <span id="trace-verify-label">VERIFIED</span>
+              </span>
+              <span class="verify-note" id="trace-verify-note">逐字引用與原文段落 100% 吻合</span>
+            </div>
           </div>
         </div>
-      </article>
+        <p class="inspector-footnote">點擊上方 01–03 範例可檢視系統在混合檢索、結構化引文驗證與無佐證拒答情境下的執行軌跡。</p>
+      </section>
+
+      <!-- 三段式工程拆解 -->
+      <section class="section">
+        <h2 class="section-title">架構設計與工程拆解</h2>
+        <div class="entry-list">
+          <div class="entry-grid">
+            <div class="entry-meta">01 / 核心問題</div>
+            <div class="entry-body">
+              <h3>金融與 ESG 文件對精確數值的嚴苛要求</h3>
+              <p>
+                永續報告書與年報包含大量專有財務科目、年份與跨表數據。純向量檢索容易在精確詞彙與年份比對上失準，而傳統生成式問答則常見數值混用或憑空編造引用來源，無法直接應用於高風險金融查核場景。
+              </p>
+            </div>
+          </div>
+
+          <div class="entry-grid">
+            <div class="entry-meta">02 / 混合檢索</div>
+            <div class="entry-body">
+              <h3>BM25 + gemini-embedding-2（RRF）與 429 限流退避重試</h3>
+              <p>
+                後端透過 FastAPI 整合詞彙精確檢索（<span class="num-em">BM25</span>）與語意向量檢索（<span class="num-em">gemini-embedding-2</span>），並以倒數排名融合（<span class="num-em">RRF</span>）重新排序候選段落，兼顧專有名詞與語意召回；同時針對外部 API 的 <span class="num-em">429</span> 限流實作退避重試策略，維持高併發與批次建索引時的穩定性。
+              </p>
+            </div>
+          </div>
+
+          <div class="entry-grid">
+            <div class="entry-meta">03 / 防幻覺與 CI</div>
+            <div class="entry-body">
+              <h3>結構化輸出、逐字引用查核與 10 項離線自動化測試</h3>
+              <p>
+                推論端採用 <span class="num-em">gemini-3.8-flash</span> 結構化輸出（Structured Outputs），強制將答案與原文逐字引文（Verbatim Quote）分離輸出，再由後端比對引文是否確實存在於檢索段落中，查核失敗即拒絕臆測。介面端以 Tailwind CSS 打造日夜雙模式 FinTech 互動體驗，並建立 <span class="num-em">10 項</span> 離線自動化測試與 <span class="num-em">GitHub Actions</span> CI 持續驗證管線正確性。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>© 2026 周聿朗 (Yu-Lang Chou)</span>
-      <div class="footer-links">
-        <a href="https://github.com/cyl121" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="contact.html">聯絡我</a>
+    <div class="container">
+      <div class="footer-inner">
+        <span>© 2026 周聿朗</span>
+        <div class="footer-links">
+          <a href="https://github.com/cyl121/esg-financial-rag" target="_blank" rel="noopener noreferrer">專案 Repo ↗</a>
+          <a href="contact.html">聯絡</a>
+        </div>
       </div>
     </div>
   </footer>
@@ -127,20 +167,92 @@
           var current = document.documentElement.getAttribute("data-theme") || "dark";
           var next = current === "dark" ? "light" : "dark";
           document.documentElement.setAttribute("data-theme", next);
-          try {
-            localStorage.setItem("theme", next);
-          } catch (e) {}
+          try { localStorage.setItem("theme", next); } catch (e) {}
         });
       }
 
-      var menuBtn = document.getElementById("menu-toggle");
-      var navbar = document.getElementById("navbar");
-      if (menuBtn && navbar) {
-        menuBtn.addEventListener("click", function () {
-          var isOpen = navbar.classList.toggle("active");
-          menuBtn.setAttribute("aria-expanded", String(isOpen));
-        });
+      var cases = [
+        {
+          query: "請問 2024 年度範疇一與範疇二溫室氣體排放量合計為多少公噸 CO₂e？",
+          retrievalMeta: "rrf=0.0325 · BM25 #1 · Dense #1",
+          retrievalHtml: "<strong>[chunk: ESG_2024_p42]</strong> 「2024 年度直接排放（範疇一）為 14,280 公噸 CO₂e，能源間接排放（範疇二，市場基準）為 28,910 公噸 CO₂e，範疇一與範疇二合計 43,190 公噸 CO₂e。」",
+          outputMeta: "answer + verbatim_quote",
+          outputHtml: "2024 年度範疇一與範疇二溫室氣體排放量合計為 <strong>43,190 公噸 CO₂e</strong>（範疇一 14,280、範疇二 28,910）。<span class=\"trace-quote-source\">quote: 「範疇一與範疇二合計 43,190 公噸 CO₂e」 · ESG_2024_p42</span>",
+          verified: true,
+          badge: "VERIFIED",
+          note: "逐字引文與原文段落 100% 吻合"
+        },
+        {
+          query: "2024 全年合併營收與毛利率表現為何？",
+          retrievalMeta: "rrf=0.0318 · BM25 #1 · Dense #2",
+          retrievalHtml: "<strong>[chunk: AnnualReport_2024_p18]</strong> 「民國 113 年度合併營業收入淨額為新台幣 1,284.6 億元，較去年同期成長 11.4%；全年營業毛利率由 36.2% 提升至 38.7%。」",
+          outputMeta: "answer + verbatim_quote",
+          outputHtml: "2024 年合併營收為 <strong>新台幣 1,284.6 億元</strong>（YoY +11.4%），全年毛利率為 <strong>38.7%</strong>（較前期 36.2% 提升）。<span class=\"trace-quote-source\">quote: 「合併營業收入淨額為新台幣 1,284.6 億元……全年營業毛利率由 36.2% 提升至 38.7%」 · p18</span>",
+          verified: true,
+          badge: "VERIFIED",
+          note: "財務指標數值與逐字引文查核通過"
+        },
+        {
+          query: "報告中揭露的 2027 年預估資本支出金額是多少？",
+          retrievalMeta: "rrf=0.0142 · no exact fiscal year match",
+          retrievalHtml: "<strong>[chunk: AnnualReport_2024_p29]</strong> 「本公司 2024 年度實際資本支出為 182.3 億元，2025 年度預算資本支出規劃約 205 億元。」（未包含 2027 年度數據）",
+          outputMeta: "abstention_triggered=true",
+          outputHtml: "檢索之報告段落僅揭露 2024 實際值與 2025 預算，<strong>未包含 2027 年預估資本支出</strong>。因缺乏逐字引文佐證，系統拒答以避免幻覺推估。<span class=\"trace-quote-source\">quote: null · citation_check=missing_evidence</span>",
+          verified: false,
+          badge: "ABSTAINED",
+          note: "無對應年度逐字佐證，觸發防幻覺拒答"
+        }
+      ];
+
+      var bodyEl = document.getElementById("inspector-body");
+      var qEl = document.getElementById("trace-query-text");
+      var rMeta = document.getElementById("trace-retrieval-meta");
+      var rCode = document.getElementById("trace-retrieval-code");
+      var oMeta = document.getElementById("trace-output-meta");
+      var oBox = document.getElementById("trace-output-box");
+      var vBadge = document.getElementById("trace-verify-badge");
+      var vLabel = document.getElementById("trace-verify-label");
+      var vNote = document.getElementById("trace-verify-note");
+      var tabs = document.querySelectorAll(".inspector-tab");
+
+      function renderCase(index, animate) {
+        var c = cases[index];
+        if (!c) return;
+        var apply = function () {
+          qEl.textContent = c.query;
+          rMeta.textContent = c.retrievalMeta;
+          rCode.innerHTML = c.retrievalHtml;
+          oMeta.textContent = c.outputMeta;
+          oBox.innerHTML = c.outputHtml;
+          vBadge.className = "verify-badge " + (c.verified ? "is-verified" : "is-abstained");
+          vLabel.textContent = c.badge;
+          vNote.textContent = c.note;
+        };
+        if (animate) {
+          bodyEl.classList.add("is-switching");
+          setTimeout(function () {
+            apply();
+            bodyEl.classList.remove("is-switching");
+          }, 110);
+        } else {
+          apply();
+        }
       }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          var idx = parseInt(tab.getAttribute("data-case"), 10);
+          tabs.forEach(function (t) {
+            t.classList.remove("active");
+            t.setAttribute("aria-selected", "false");
+          });
+          tab.classList.add("active");
+          tab.setAttribute("aria-selected", "true");
+          renderCase(idx, true);
+        });
+      });
+
+      renderCase(0, false);
     })();
   </script>
 </body>

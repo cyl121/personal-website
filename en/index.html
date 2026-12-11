@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yu-Lang Chou | LLMs, Verifiable RAG &amp; FinTech AI Systems</title>
+  <title>Yu-Lang Chou</title>
   <script>
     (function () {
       try {
@@ -21,83 +21,114 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="brand">
-        <span class="brand-mark">YL</span>
-        <span>Yu-Lang Chou</span>
-      </a>
+      <a href="index.html" class="brand">Yu-Lang Chou</a>
 
-      <nav class="nav-links" id="navbar" aria-label="Main navigation">
-        <a href="index.html" class="active">Home</a>
-        <a href="resume.html">Resume</a>
-        <a href="projects.html">Projects</a>
-        <a href="contact.html">Contact</a>
-      </nav>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="index.html" class="active">Home</a>
+          <a href="resume.html">Resume</a>
+          <a href="projects.html">Projects</a>
+          <a href="contact.html">Contact</a>
+        </nav>
 
-      <div class="nav-actions">
-        <a href="../zh/index.html" class="lang-switch" aria-label="切換至中文">
-          <span>中</span>
-          <span class="sep">/</span>
-          <span class="active">EN</span>
-        </a>
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle color theme">
-          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
-          </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
-        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 7h16M4 12h16M4 17h16"></path>
-          </svg>
-        </button>
+        <span class="nav-divider" aria-hidden="true"></span>
+
+        <div class="nav-controls">
+          <a href="../zh/index.html" class="lang-switch" aria-label="切換至中文">
+            <span>中</span><span class="sep">/</span><span class="active">EN</span>
+          </a>
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle color theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
   </header>
 
   <main>
-    <div class="container">
-      <section class="hero">
-        <div class="status-pill">
+    <div class="container stagger">
+      <section class="intro">
+        <h1>Yu-Lang Chou <span class="name-secondary">周聿朗</span></h1>
+        <p class="intro-role">M.S. Student in Information Management | LLMs, Verifiable RAG &amp; FinTech AI Systems</p>
+
+        <div class="status-line">
           <span class="status-dot" aria-hidden="true"></span>
           <span>Open to 2027 AI / FinTech Internships</span>
         </div>
 
-        <h1>Yu-Lang Chou <span class="name-sub">(周聿朗)</span></h1>
-        <p class="hero-subtitle">M.S. Student in Information Management | Focused on LLMs, Verifiable RAG &amp; FinTech AI Systems</p>
+        <p class="intro-bio">
+          Graduate researcher in Information Management at Chaoyang University of Technology. I focus on LLM reliability control, verifiable RAG for financial and ESG disclosures, and multi-step financial calculation agents—combining selective prediction, hybrid retrieval (BM25 + RRF), and verbatim citation verification to bound errors in high-stakes numerical workflows.
+        </p>
 
-        <div class="hero-actions">
-          <a href="projects.html" class="btn btn-primary">View Featured Work →</a>
-          <a href="resume.html" class="btn btn-secondary">Explore Full Resume</a>
+        <div class="inline-actions">
+          <a href="projects.html" class="text-link">View Featured Work <span class="arrow">→</span></a>
+          <a href="resume.html" class="text-link text-link-muted">Full Resume <span class="arrow">→</span></a>
         </div>
       </section>
 
-      <section class="section-block">
-        <div class="section-header">
-          <h2>About Me</h2>
-          <div class="section-line"></div>
-        </div>
+      <section class="section">
+        <h2 class="section-title">Selected Work &amp; Research</h2>
+        <div class="spotlight-list">
+          <a href="projects.html" class="spotlight-row">
+            <div>
+              <span class="row-title">Verifiable ESG &amp; Financial Q&amp;A</span>
+              <span class="row-sub mono">esg-financial-rag</span>
+            </div>
+            <span class="row-meta">BM25 + RRF · Verifiable RAG <span class="arrow">→</span></span>
+          </a>
 
-        <div class="card about-card">
-          <p>
-            M.S. student in Information Management at Chaoyang University of Technology, focusing on <strong>LLM reliability control</strong>, <strong>verifiable RAG for financial and ESG disclosures</strong>, and <strong>multi-step financial calculation agents</strong>.
-          </p>
-          <p>
-            I design trustworthy AI pipelines combining selective prediction, hybrid retrieval (BM25 + RRF), and strict verbatim citation verification to minimize hallucinations and numerical errors in high-stakes financial workflows, aiming for AI and FinTech engineering roles.
-          </p>
+          <a href="resume.html#research" class="spotlight-row">
+            <div>
+              <span class="row-title">Reliability Control for Financial Numerical QA</span>
+            </div>
+            <span class="row-meta">0.92% Error @ 75% Coverage <span class="arrow">→</span></span>
+          </a>
+
+          <a href="resume.html#research" class="spotlight-row">
+            <div>
+              <span class="row-title">Multi-Step Financial Calculation Agent</span>
+            </div>
+            <span class="row-meta">298-Query Benchmark · Active <span class="arrow">→</span></span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Milestones</h2>
+        <div class="spotlight-list">
+          <a href="resume.html#experience" class="spotlight-row milestone-row">
+            <span class="milestone-year">2026</span>
+            <span class="milestone-text">E.SUN Agent Fund Manager Competition — Rank #89 overall / #73 student (346 teams, Top 21%)</span>
+          </a>
+
+          <a href="resume.html#education" class="spotlight-row milestone-row">
+            <span class="milestone-year">2026</span>
+            <span class="milestone-text">Started M.S. in Information Management at CYUT; NSTC Research &amp; Programming TA</span>
+          </a>
+
+          <a href="resume.html#experience" class="spotlight-row milestone-row">
+            <span class="milestone-year">2025–26</span>
+            <span class="milestone-text">TSRI Industry-Academia Capstone: BCI-Based SSVEP Brainwave Smart Control System</span>
+          </a>
         </div>
       </section>
     </div>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>© 2026 Yu-Lang Chou</span>
-      <div class="footer-links">
-        <a href="https://github.com/cyl121" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="contact.html">Contact</a>
+    <div class="container">
+      <div class="footer-inner">
+        <span>© 2026 Yu-Lang Chou</span>
+        <div class="footer-links">
+          <a href="https://github.com/cyl121" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="contact.html">Contact</a>
+        </div>
       </div>
     </div>
   </footer>
@@ -110,18 +141,7 @@
           var current = document.documentElement.getAttribute("data-theme") || "dark";
           var next = current === "dark" ? "light" : "dark";
           document.documentElement.setAttribute("data-theme", next);
-          try {
-            localStorage.setItem("theme", next);
-          } catch (e) {}
-        });
-      }
-
-      var menuBtn = document.getElementById("menu-toggle");
-      var navbar = document.getElementById("navbar");
-      if (menuBtn && navbar) {
-        menuBtn.addEventListener("click", function () {
-          var isOpen = navbar.classList.toggle("active");
-          menuBtn.setAttribute("aria-expanded", String(isOpen));
+          try { localStorage.setItem("theme", next); } catch (e) {}
         });
       }
     })();

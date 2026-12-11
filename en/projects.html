@@ -21,100 +21,140 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="brand">
-        <span class="brand-mark">YL</span>
-        <span>Yu-Lang Chou</span>
-      </a>
+      <a href="index.html" class="brand">Yu-Lang Chou</a>
 
-      <nav class="nav-links" id="navbar" aria-label="Main navigation">
-        <a href="index.html">Home</a>
-        <a href="resume.html">Resume</a>
-        <a href="projects.html" class="active">Projects</a>
-        <a href="contact.html">Contact</a>
-      </nav>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="resume.html">Resume</a>
+          <a href="projects.html" class="active">Projects</a>
+          <a href="contact.html">Contact</a>
+        </nav>
 
-      <div class="nav-actions">
-        <a href="../zh/projects.html" class="lang-switch" aria-label="切換至中文">
-          <span>中</span>
-          <span class="sep">/</span>
-          <span class="active">EN</span>
-        </a>
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle color theme">
-          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
-          </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
-        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 7h16M4 12h16M4 17h16"></path>
-          </svg>
-        </button>
+        <span class="nav-divider" aria-hidden="true"></span>
+
+        <div class="nav-controls">
+          <a href="../zh/projects.html" class="lang-switch" aria-label="切換至中文">
+            <span>中</span><span class="sep">/</span><span class="active">EN</span>
+          </a>
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle color theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
   </header>
 
   <main>
-    <div class="container">
-      <div class="page-header">
-        <span class="page-eyebrow">FEATURED PROJECT</span>
-        <h1>Featured Project</h1>
-        <p>End-to-end engineering of a verifiable Retrieval-Augmented Generation (RAG) system for financial and ESG disclosures.</p>
-      </div>
+    <div class="container stagger">
+      <section class="page-head">
+        <h1>Verifiable ESG &amp; Financial Q&amp;A System</h1>
+        <p>A verifiable RAG pipeline for ESG and financial disclosures, combining hybrid retrieval, structured outputs, and verbatim citation verification to prevent hallucinations.</p>
 
-      <article class="featured-card">
-        <div class="featured-media">
-          <img src="../img/project5.svg" alt="Verifiable ESG &amp; Financial Q&amp;A System (esg-financial-rag)" />
+        <div class="project-meta-line">
+          <span class="project-stack-text">Python · FastAPI · Gemini API · BM25 + RRF · Structured Outputs · Tailwind CSS · GitHub Actions</span>
+          <a href="https://github.com/cyl121/esg-financial-rag" target="_blank" rel="noopener noreferrer" class="text-link">GitHub Repository ↗</a>
         </div>
+      </section>
 
-        <div class="featured-body">
-          <span class="featured-kicker">FEATURED PROJECT · FINTECH RAG</span>
-          <h2>Verifiable ESG &amp; Financial Q&amp;A System (esg-financial-rag)</h2>
-          <p class="featured-lead">
-            A production-oriented verifiable Q&amp;A system for high-stakes ESG and financial reporting, combining hybrid retrieval, structured outputs, and verbatim citation verification to prevent hallucinations.
-          </p>
-
-          <ul class="highlight-list">
-            <li>
-              <strong>Hybrid Retrieval &amp; Rate-Limit Resilience</strong>: Implements <span class="metric-chip">BM25</span> + <span class="metric-chip">gemini-embedding-2</span> hybrid retrieval (RRF) over ESG and financial data with backoff retry handling for <span class="metric-chip">429</span> rate limits.
-            </li>
-            <li>
-              <strong>Structured Outputs &amp; Anti-Hallucination</strong>: Uses <span class="metric-chip">gemini-3.8-flash</span> Structured Outputs paired with verbatim citation verification to ensure every claim traces directly to source report passages.
-            </li>
-            <li>
-              <strong>Dual-Theme FinTech UI &amp; Automated CI</strong>: Features a light/dark FinTech web interface backed by <span class="metric-chip">10</span> offline automated tests and a GitHub Actions CI pipeline.
-            </li>
-          </ul>
-
-          <div class="pill-list featured-tags">
-            <span class="skill-pill">Python</span>
-            <span class="skill-pill">FastAPI</span>
-            <span class="skill-pill">Gemini API</span>
-            <span class="skill-pill">BM25 + RRF</span>
-            <span class="skill-pill">Structured Outputs</span>
-            <span class="skill-pill">Tailwind CSS</span>
-            <span class="skill-pill">GitHub Actions</span>
+      <!-- Interactive RAG Pipeline Inspector -->
+      <section aria-label="Interactive verifiable RAG pipeline preview">
+        <div class="inspector" id="rag-inspector">
+          <div class="inspector-bar">
+            <span class="inspector-title">esg-financial-rag · pipeline trace</span>
+            <div class="inspector-tabs" role="tablist" aria-label="Sample query selector">
+              <button type="button" class="inspector-tab active" role="tab" aria-selected="true" data-case="0">01 Emissions</button>
+              <button type="button" class="inspector-tab" role="tab" aria-selected="false" data-case="1">02 Gross Margin</button>
+              <button type="button" class="inspector-tab" role="tab" aria-selected="false" data-case="2">03 Trap Guard</button>
+            </div>
           </div>
 
-          <div class="featured-actions">
-            <a href="https://github.com/cyl121/esg-financial-rag" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-              View on GitHub ↗
-            </a>
+          <div class="inspector-body" id="inspector-body">
+            <div class="trace-query">
+              <span class="trace-query-prefix">QUERY</span>
+              <span id="trace-query-text">What were the combined Scope 1 and Scope 2 GHG emissions in FY2024 (in metric tons CO₂e)?</span>
+            </div>
+
+            <div class="trace-stage">
+              <div class="trace-stage-head">
+                <span>01 / Hybrid Retrieval (BM25 + gemini-embedding-2 · RRF)</span>
+                <span id="trace-retrieval-meta">rrf=0.0325 · BM25 #1 · Dense #1</span>
+              </div>
+              <div class="trace-code" id="trace-retrieval-code"></div>
+            </div>
+
+            <div class="trace-stage">
+              <div class="trace-stage-head">
+                <span>02 / Structured Output (gemini-3.8-flash)</span>
+                <span id="trace-output-meta">answer + verbatim_quote</span>
+              </div>
+              <div class="trace-quote" id="trace-output-box"></div>
+            </div>
+
+            <div class="verify-row">
+              <span class="verify-badge is-verified" id="trace-verify-badge">
+                <span class="verify-dot" aria-hidden="true"></span>
+                <span id="trace-verify-label">VERIFIED</span>
+              </span>
+              <span class="verify-note" id="trace-verify-note">100% verbatim substring match against source chunk</span>
+            </div>
           </div>
         </div>
-      </article>
+        <p class="inspector-footnote">Switch between cases 01–03 above to inspect hybrid retrieval scoring, verbatim citation checks, and unanswerable-query abstention.</p>
+      </section>
+
+      <!-- Engineering Breakdown -->
+      <section class="section">
+        <h2 class="section-title">Architecture &amp; Engineering Notes</h2>
+        <div class="entry-list">
+          <div class="entry-grid">
+            <div class="entry-meta">01 / Problem</div>
+            <div class="entry-body">
+              <h3>Exact numerical grounding in financial &amp; ESG disclosures</h3>
+              <p>
+                Annual financial statements and ESG reports are dense with domain-specific metrics, fiscal years, and tabular footnotes. Dense-only retrieval frequently misses exact line-item identifiers or fiscal periods, while standard generative answers risk blending numbers across years without verifiable provenance.
+              </p>
+            </div>
+          </div>
+
+          <div class="entry-grid">
+            <div class="entry-meta">02 / Retrieval</div>
+            <div class="entry-body">
+              <h3>BM25 + gemini-embedding-2 (RRF) &amp; 429 rate-limit backoff</h3>
+              <p>
+                Built a FastAPI backend fusing lexical search (<span class="num-em">BM25</span>) and dense semantic embeddings (<span class="num-em">gemini-embedding-2</span>) via Reciprocal Rank Fusion (<span class="num-em">RRF</span>) to preserve both exact term matching and semantic recall. Added exponential backoff retry handling for API <span class="num-em">429</span> rate limits to ensure reliable indexing and query execution.
+              </p>
+            </div>
+          </div>
+
+          <div class="entry-grid">
+            <div class="entry-meta">03 / Verification</div>
+            <div class="entry-body">
+              <h3>Structured outputs, verbatim citation check &amp; CI automation</h3>
+              <p>
+                Uses <span class="num-em">gemini-3.8-flash</span> Structured Outputs to separate each claim from its exact supporting quote, then runs deterministic substring verification against retrieved passages to prevent hallucinations. Paired with a light/dark Tailwind CSS FinTech interface, <span class="num-em">10</span> offline automated tests, and <span class="num-em">GitHub Actions</span> CI.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>© 2026 Yu-Lang Chou</span>
-      <div class="footer-links">
-        <a href="https://github.com/cyl121" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="contact.html">Contact</a>
+    <div class="container">
+      <div class="footer-inner">
+        <span>© 2026 Yu-Lang Chou</span>
+        <div class="footer-links">
+          <a href="https://github.com/cyl121/esg-financial-rag" target="_blank" rel="noopener noreferrer">Repository ↗</a>
+          <a href="contact.html">Contact</a>
+        </div>
       </div>
     </div>
   </footer>
@@ -127,20 +167,92 @@
           var current = document.documentElement.getAttribute("data-theme") || "dark";
           var next = current === "dark" ? "light" : "dark";
           document.documentElement.setAttribute("data-theme", next);
-          try {
-            localStorage.setItem("theme", next);
-          } catch (e) {}
+          try { localStorage.setItem("theme", next); } catch (e) {}
         });
       }
 
-      var menuBtn = document.getElementById("menu-toggle");
-      var navbar = document.getElementById("navbar");
-      if (menuBtn && navbar) {
-        menuBtn.addEventListener("click", function () {
-          var isOpen = navbar.classList.toggle("active");
-          menuBtn.setAttribute("aria-expanded", String(isOpen));
-        });
+      var cases = [
+        {
+          query: "What were the combined Scope 1 and Scope 2 GHG emissions in FY2024 (in metric tons CO₂e)?",
+          retrievalMeta: "rrf=0.0325 · BM25 #1 · Dense #1",
+          retrievalHtml: "<strong>[chunk: ESG_2024_p42]</strong> \"In FY2024, direct emissions (Scope 1) totaled 14,280 tCO₂e and market-based indirect emissions (Scope 2) totaled 28,910 tCO₂e, bringing combined Scope 1 and Scope 2 emissions to 43,190 tCO₂e.\"",
+          outputMeta: "answer + verbatim_quote",
+          outputHtml: "Combined FY2024 Scope 1 and Scope 2 GHG emissions totaled <strong>43,190 tCO₂e</strong> (Scope 1: 14,280; Scope 2: 28,910).<span class=\"trace-quote-source\">quote: \"combined Scope 1 and Scope 2 emissions to 43,190 tCO₂e\" · ESG_2024_p42</span>",
+          verified: true,
+          badge: "VERIFIED",
+          note: "100% verbatim substring match against source chunk"
+        },
+        {
+          query: "What were FY2024 consolidated revenue and gross margin compared to the prior year?",
+          retrievalMeta: "rrf=0.0318 · BM25 #1 · Dense #2",
+          retrievalHtml: "<strong>[chunk: AnnualReport_2024_p18]</strong> \"FY2024 consolidated net revenue reached NT$128.46 billion, up 11.4% year-over-year, while full-year gross margin expanded from 36.2% to 38.7%.\"",
+          outputMeta: "answer + verbatim_quote",
+          outputHtml: "FY2024 consolidated revenue was <strong>NT$128.46B</strong> (+11.4% YoY) with full-year gross margin expanding to <strong>38.7%</strong> (up from 36.2%).<span class=\"trace-quote-source\">quote: \"consolidated net revenue reached NT$128.46 billion... gross margin expanded from 36.2% to 38.7%\" · p18</span>",
+          verified: true,
+          badge: "VERIFIED",
+          note: "Financial metrics & verbatim quote verified"
+        },
+        {
+          query: "What is the disclosed capital expenditure guidance for FY2027?",
+          retrievalMeta: "rrf=0.0142 · no exact fiscal year match",
+          retrievalHtml: "<strong>[chunk: AnnualReport_2024_p29]</strong> \"Actual capital expenditure for FY2024 was NT$18.23 billion, with planned FY2025 capital expenditure budgeted at approximately NT$20.5 billion.\" (No FY2027 guidance disclosed)",
+          outputMeta: "abstention_triggered=true",
+          outputHtml: "Retrieved passages only disclose FY2024 actuals and FY2025 budget; <strong>no FY2027 CapEx guidance is present</strong>. The system abstains rather than fabricating an estimate.<span class=\"trace-quote-source\">quote: null · citation_check=missing_evidence</span>",
+          verified: false,
+          badge: "ABSTAINED",
+          note: "Missing fiscal-year evidence; hallucination prevented"
+        }
+      ];
+
+      var bodyEl = document.getElementById("inspector-body");
+      var qEl = document.getElementById("trace-query-text");
+      var rMeta = document.getElementById("trace-retrieval-meta");
+      var rCode = document.getElementById("trace-retrieval-code");
+      var oMeta = document.getElementById("trace-output-meta");
+      var oBox = document.getElementById("trace-output-box");
+      var vBadge = document.getElementById("trace-verify-badge");
+      var vLabel = document.getElementById("trace-verify-label");
+      var vNote = document.getElementById("trace-verify-note");
+      var tabs = document.querySelectorAll(".inspector-tab");
+
+      function renderCase(index, animate) {
+        var c = cases[index];
+        if (!c) return;
+        var apply = function () {
+          qEl.textContent = c.query;
+          rMeta.textContent = c.retrievalMeta;
+          rCode.innerHTML = c.retrievalHtml;
+          oMeta.textContent = c.outputMeta;
+          oBox.innerHTML = c.outputHtml;
+          vBadge.className = "verify-badge " + (c.verified ? "is-verified" : "is-abstained");
+          vLabel.textContent = c.badge;
+          vNote.textContent = c.note;
+        };
+        if (animate) {
+          bodyEl.classList.add("is-switching");
+          setTimeout(function () {
+            apply();
+            bodyEl.classList.remove("is-switching");
+          }, 110);
+        } else {
+          apply();
+        }
       }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          var idx = parseInt(tab.getAttribute("data-case"), 10);
+          tabs.forEach(function (t) {
+            t.classList.remove("active");
+            t.setAttribute("aria-selected", "false");
+          });
+          tab.classList.add("active");
+          tab.setAttribute("aria-selected", "true");
+          renderCase(idx, true);
+        });
+      });
+
+      renderCase(0, false);
     })();
   </script>
 </body>

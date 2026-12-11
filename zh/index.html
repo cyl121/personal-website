@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>周聿朗 (Yu-Lang Chou)｜LLM、可驗證 RAG 與 FinTech AI 開發</title>
+  <title>周聿朗 (Yu-Lang Chou)</title>
   <script>
     (function () {
       try {
@@ -21,83 +21,114 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="brand">
-        <span class="brand-mark">YL</span>
-        <span>Yu-Lang Chou</span>
-      </a>
+      <a href="index.html" class="brand">周聿朗</a>
 
-      <nav class="nav-links" id="navbar" aria-label="主導覽列">
-        <a href="index.html" class="active">首頁</a>
-        <a href="resume.html">履歷</a>
-        <a href="projects.html">作品集</a>
-        <a href="contact.html">聯絡</a>
-      </nav>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="主導覽列">
+          <a href="index.html" class="active">首頁</a>
+          <a href="resume.html">履歷</a>
+          <a href="projects.html">作品集</a>
+          <a href="contact.html">聯絡</a>
+        </nav>
 
-      <div class="nav-actions">
-        <a href="../en/index.html" class="lang-switch" aria-label="Switch to English">
-          <span class="active">中</span>
-          <span class="sep">/</span>
-          <span>EN</span>
-        </a>
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切換深淺色主題" title="切換深淺色主題">
-          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
-          </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
-        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="開啟選單" aria-expanded="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 7h16M4 12h16M4 17h16"></path>
-          </svg>
-        </button>
+        <span class="nav-divider" aria-hidden="true"></span>
+
+        <div class="nav-controls">
+          <a href="../en/index.html" class="lang-switch" aria-label="Switch to English">
+            <span class="active">中</span><span class="sep">/</span><span>EN</span>
+          </a>
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切換深淺色主題" title="切換深淺色主題">
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
   </header>
 
   <main>
-    <div class="container">
-      <section class="hero">
-        <div class="status-pill">
+    <div class="container stagger">
+      <section class="intro">
+        <h1>周聿朗 <span class="name-secondary">Yu-Lang Chou</span></h1>
+        <p class="intro-role">資訊管理碩士生｜專注於 LLM、可驗證 RAG 與 FinTech AI 系統開發</p>
+
+        <div class="status-line">
           <span class="status-dot" aria-hidden="true"></span>
           <span>開放 2027 AI / FinTech 實習機會</span>
         </div>
 
-        <h1>周聿朗 <span class="name-sub">(Yu-Lang Chou)</span></h1>
-        <p class="hero-subtitle">資訊管理碩士生｜專注於 LLM、可驗證 RAG 與 FinTech AI 系統開發</p>
+        <p class="intro-bio">
+          目前就讀於朝陽科技大學資訊管理研究所。研究與工程實作聚焦於大型語言模型可靠度控制、金融與 ESG 文件可驗證 RAG 以及多步驟計算 Agent 系統，透過選擇性預測、混合檢索（BM25 + RRF）與逐字引用查核機制，壓低高風險金融數值場景中的幻覺與誤答率。
+        </p>
 
-        <div class="hero-actions">
-          <a href="projects.html" class="btn btn-primary">查看代表作 →</a>
-          <a href="resume.html" class="btn btn-secondary">瀏覽完整履歷</a>
+        <div class="inline-actions">
+          <a href="projects.html" class="text-link">查看代表作 <span class="arrow">→</span></a>
+          <a href="resume.html" class="text-link text-link-muted">瀏覽完整履歷 <span class="arrow">→</span></a>
         </div>
       </section>
 
-      <section class="section-block">
-        <div class="section-header">
-          <h2>關於我</h2>
-          <div class="section-line"></div>
-        </div>
+      <section class="section">
+        <h2 class="section-title">精選代表作與研究</h2>
+        <div class="spotlight-list">
+          <a href="projects.html" class="spotlight-row">
+            <div>
+              <span class="row-title">ESG 與財報可驗證問答系統</span>
+              <span class="row-sub mono">esg-financial-rag</span>
+            </div>
+            <span class="row-meta">BM25 + RRF · 引用查核 <span class="arrow">→</span></span>
+          </a>
 
-        <div class="card about-card">
-          <p>
-            目前就讀於朝陽科技大學資訊管理研究所，研究與開發聚焦於<strong>大型語言模型（LLM）可靠度控制</strong>、<strong>金融與 ESG 文件可驗證 RAG</strong> 以及<strong>多步驟金融計算 Agent 系統實作</strong>。
-          </p>
-          <p>
-            致力於結合選擇性預測（Selective Prediction）、混合檢索（BM25 + RRF）與嚴格逐字引用查核機制，壓低生成式 AI 在高風險金融數值場景中的幻覺與誤答率，目標投入 AI 與金融科技（FinTech）工程領域。
-          </p>
+          <a href="resume.html#research" class="spotlight-row">
+            <div>
+              <span class="row-title">金融／ESG 數值問答之可靠度控制</span>
+            </div>
+            <span class="row-meta">0.92% 錯答率 @ 75% 覆蓋率 <span class="arrow">→</span></span>
+          </a>
+
+          <a href="resume.html#research" class="spotlight-row">
+            <div>
+              <span class="row-title">多步驟金融文件計算 Agent</span>
+            </div>
+            <span class="row-meta">298 題基準 · 進行中 <span class="arrow">→</span></span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">近期里程碑</h2>
+        <div class="spotlight-list">
+          <a href="resume.html#experience" class="spotlight-row milestone-row">
+            <span class="milestone-year">2026</span>
+            <span class="milestone-text">玉山金控《2026 Agent 基金經理人》總排名 #89／學生組第 73 名（共 346 隊，前 21%）</span>
+          </a>
+
+          <a href="resume.html#education" class="spotlight-row milestone-row">
+            <span class="milestone-year">2026</span>
+            <span class="milestone-text">就讀朝陽科技大學 資訊管理研究所碩士班，並擔任國科會計畫研究助教</span>
+          </a>
+
+          <a href="resume.html#experience" class="spotlight-row milestone-row">
+            <span class="milestone-year">2025–26</span>
+            <span class="milestone-text">台灣半導體研究中心（TSRI）產學合作專題：基於腦機介面之 SSVEP 腦波智慧控制系統</span>
+          </a>
         </div>
       </section>
     </div>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>© 2026 周聿朗 (Yu-Lang Chou)</span>
-      <div class="footer-links">
-        <a href="https://github.com/cyl121" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="contact.html">聯絡我</a>
+    <div class="container">
+      <div class="footer-inner">
+        <span>© 2026 周聿朗</span>
+        <div class="footer-links">
+          <a href="https://github.com/cyl121" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="contact.html">聯絡</a>
+        </div>
       </div>
     </div>
   </footer>
@@ -110,18 +141,7 @@
           var current = document.documentElement.getAttribute("data-theme") || "dark";
           var next = current === "dark" ? "light" : "dark";
           document.documentElement.setAttribute("data-theme", next);
-          try {
-            localStorage.setItem("theme", next);
-          } catch (e) {}
-        });
-      }
-
-      var menuBtn = document.getElementById("menu-toggle");
-      var navbar = document.getElementById("navbar");
-      if (menuBtn && navbar) {
-        menuBtn.addEventListener("click", function () {
-          var isOpen = navbar.classList.toggle("active");
-          menuBtn.setAttribute("aria-expanded", String(isOpen));
+          try { localStorage.setItem("theme", next); } catch (e) {}
         });
       }
     })();

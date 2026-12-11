@@ -21,106 +21,87 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="brand">
-        <span class="brand-mark">YL</span>
-        <span>Yu-Lang Chou</span>
-      </a>
+      <a href="index.html" class="brand">Yu-Lang Chou</a>
 
-      <nav class="nav-links" id="navbar" aria-label="Main navigation">
-        <a href="index.html">Home</a>
-        <a href="resume.html">Resume</a>
-        <a href="projects.html">Projects</a>
-        <a href="contact.html" class="active">Contact</a>
-      </nav>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="resume.html">Resume</a>
+          <a href="projects.html">Projects</a>
+          <a href="contact.html" class="active">Contact</a>
+        </nav>
 
-      <div class="nav-actions">
-        <a href="../zh/contact.html" class="lang-switch" aria-label="切換至中文">
-          <span>中</span>
-          <span class="sep">/</span>
-          <span class="active">EN</span>
-        </a>
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle color theme">
-          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
-          </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
-        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 7h16M4 12h16M4 17h16"></path>
-          </svg>
-        </button>
+        <span class="nav-divider" aria-hidden="true"></span>
+
+        <div class="nav-controls">
+          <a href="../zh/contact.html" class="lang-switch" aria-label="切換至中文">
+            <span>中</span><span class="sep">/</span><span class="active">EN</span>
+          </a>
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle color theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
   </header>
 
   <main>
-    <div class="container">
-      <div class="page-header">
-        <div class="status-pill" style="margin-bottom: 18px;">
+    <div class="container stagger">
+      <section class="page-head">
+        <h1>Contact</h1>
+        <div class="status-line" style="margin-top: 8px; margin-bottom: 14px;">
           <span class="status-dot" aria-hidden="true"></span>
           <span>Open to 2027 AI / FinTech Internships</span>
         </div>
-        <h1>Contact</h1>
-        <p>Feel free to reach out regarding 2027 AI / FinTech internship opportunities, LLM reliability research, or verifiable RAG engineering.</p>
-      </div>
+        <p>Feel free to reach out regarding 2027 AI / FinTech internships, LLM reliability research, or verifiable RAG engineering.</p>
+      </section>
 
-      <!-- Quick-Copy Email Bar -->
-      <div class="card copy-box">
-        <div class="copy-email-info">
-          <span class="copy-label">Direct Email</span>
-          <span class="copy-address" id="email-text">cyl.0121haha@gmail.com</span>
+      <section class="contact-directory">
+        <div class="spotlight-list">
+          <div class="spotlight-row contact-row">
+            <div class="contact-row-left">
+              <span class="contact-key">Email</span>
+              <span class="contact-val">cyl.0121haha@gmail.com</span>
+            </div>
+            <div class="contact-row-actions">
+              <button
+                type="button"
+                id="copy-email-btn"
+                class="copy-trigger"
+                data-email="cyl.0121haha@gmail.com"
+                data-default-label="Copy"
+                data-copied-label="Copied ✓"
+              >Copy</button>
+              <a href="mailto:cyl.0121haha@gmail.com" class="text-link text-link-muted">Mail ↗</a>
+            </div>
+          </div>
+
+          <a href="https://github.com/cyl121" target="_blank" rel="noopener noreferrer" class="spotlight-row contact-row">
+            <div class="contact-row-left">
+              <span class="contact-key">GitHub</span>
+              <span class="contact-val">github.com/cyl121</span>
+            </div>
+            <span class="row-meta">Profile <span class="arrow arrow-up-right">↗</span></span>
+          </a>
         </div>
-        <button type="button" id="copy-email-btn" class="btn btn-primary btn-copy" data-email="cyl.0121haha@gmail.com" data-default-label="Copy Email" data-copied-label="✓ Copied">
-          Copy Email
-        </button>
-      </div>
-
-      <!-- Minimalist Contact Cards -->
-      <div class="contact-grid">
-        <a href="mailto:cyl.0121haha@gmail.com" class="card contact-card">
-          <div class="contact-card-head">
-            <span class="contact-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-              </svg>
-            </span>
-            <span class="contact-arrow" aria-hidden="true">↗</span>
-          </div>
-          <div>
-            <h3>Email</h3>
-            <p>cyl.0121haha@gmail.com</p>
-          </div>
-        </a>
-
-        <a href="https://github.com/cyl121" target="_blank" rel="noopener noreferrer" class="card contact-card">
-          <div class="contact-card-head">
-            <span class="contact-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"></path>
-              </svg>
-            </span>
-            <span class="contact-arrow" aria-hidden="true">↗</span>
-          </div>
-          <div>
-            <h3>GitHub</h3>
-            <p>github.com/cyl121</p>
-          </div>
-        </a>
-      </div>
+      </section>
     </div>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>© 2026 Yu-Lang Chou</span>
-      <div class="footer-links">
-        <a href="https://github.com/cyl121" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="contact.html">Contact</a>
+    <div class="container">
+      <div class="footer-inner">
+        <span>© 2026 Yu-Lang Chou</span>
+        <div class="footer-links">
+          <a href="https://github.com/cyl121" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="index.html">Home</a>
+        </div>
       </div>
     </div>
   </footer>
@@ -133,62 +114,45 @@
           var current = document.documentElement.getAttribute("data-theme") || "dark";
           var next = current === "dark" ? "light" : "dark";
           document.documentElement.setAttribute("data-theme", next);
-          try {
-            localStorage.setItem("theme", next);
-          } catch (e) {}
-        });
-      }
-
-      var menuBtn = document.getElementById("menu-toggle");
-      var navbar = document.getElementById("navbar");
-      if (menuBtn && navbar) {
-        menuBtn.addEventListener("click", function () {
-          var isOpen = navbar.classList.toggle("active");
-          menuBtn.setAttribute("aria-expanded", String(isOpen));
+          try { localStorage.setItem("theme", next); } catch (e) {}
         });
       }
 
       var copyBtn = document.getElementById("copy-email-btn");
       if (copyBtn) {
-        var resetTimer = null;
+        var timer = null;
         var markCopied = function () {
           copyBtn.textContent = copyBtn.getAttribute("data-copied-label");
           copyBtn.classList.add("copied");
-          if (resetTimer) clearTimeout(resetTimer);
-          resetTimer = setTimeout(function () {
+          if (timer) clearTimeout(timer);
+          timer = setTimeout(function () {
             copyBtn.textContent = copyBtn.getAttribute("data-default-label");
             copyBtn.classList.remove("copied");
           }, 2000);
+        };
+
+        var fallbackCopy = function (text) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand("copy");
+            markCopied();
+          } catch (e) {}
+          document.body.removeChild(ta);
         };
 
         copyBtn.addEventListener("click", function () {
           var email = copyBtn.getAttribute("data-email");
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(email).then(markCopied).catch(function () {
-              var ta = document.createElement("textarea");
-              ta.value = email;
-              ta.style.position = "fixed";
-              ta.style.opacity = "0";
-              document.body.appendChild(ta);
-              ta.select();
-              try {
-                document.execCommand("copy");
-                markCopied();
-              } catch (e) {}
-              document.body.removeChild(ta);
+              fallbackCopy(email);
             });
           } else {
-            var ta = document.createElement("textarea");
-            ta.value = email;
-            ta.style.position = "fixed";
-            ta.style.opacity = "0";
-            document.body.appendChild(ta);
-            ta.select();
-            try {
-              document.execCommand("copy");
-              markCopied();
-            } catch (e) {}
-            document.body.removeChild(ta);
+            fallbackCopy(email);
           }
         });
       }
