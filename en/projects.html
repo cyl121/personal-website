@@ -150,7 +150,7 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-inner">
-        <span>© 2026 Yu-Lang Chou</span>
+        <span>© <span id="copyright-year">2026</span> Yu-Lang Chou</span>
         <div class="footer-links">
           <a href="https://github.com/cyl121/esg-financial-rag" target="_blank" rel="noopener noreferrer">Repository ↗</a>
           <a href="contact.html">Contact</a>
@@ -161,6 +161,9 @@
 
   <script>
     (function () {
+      var yEl = document.getElementById("copyright-year");
+      if (yEl) yEl.textContent = new Date().getFullYear();
+
       var themeBtn = document.getElementById("theme-toggle");
       if (themeBtn) {
         themeBtn.addEventListener("click", function () {
