@@ -462,7 +462,7 @@ html[data-theme="light"] .theme-toggle .icon-moon {
 
 .milestone-row {
   display: grid;
-  grid-template-columns: 72px 1fr;
+  grid-template-columns: 84px 1fr;
   align-items: baseline;
   gap: 12px;
   padding: 9px 12px;
