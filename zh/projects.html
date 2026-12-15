@@ -59,7 +59,7 @@
 
         <div class="project-meta-line">
           <span class="project-stack-text">Python · FastAPI · Gemini API · BM25 + RRF · Structured Outputs · Tailwind CSS · GitHub Actions</span>
-          <a href="https://github.com/cyl121/esg-financial-rag" target="_blank" rel="noopener noreferrer" class="text-link">GitHub 原始碼 ↗</a>
+          <a href="https://github.com/cyl121/esg-financial-rag#readme" target="_blank" rel="noopener noreferrer" class="text-link">GitHub 程式碼與 README ↗</a>
         </div>
       </section>
 
@@ -83,7 +83,7 @@
 
             <div class="trace-stage">
               <div class="trace-stage-head">
-                <span>01 / Hybrid Retrieval (BM25 + gemini-embedding-2 · RRF)</span>
+                <span>01 / Hybrid Retrieval (BM25 + Gemini Embedding · RRF)</span>
                 <span id="trace-retrieval-meta">rrf=0.0325 · 429 retry=0</span>
               </div>
               <div class="trace-code" id="trace-retrieval-code"></div>
@@ -91,7 +91,7 @@
 
             <div class="trace-stage">
               <div class="trace-stage-head">
-                <span>02 / Structured Output (gemini-3.8-flash)</span>
+                <span>02 / Structured Output (Gemini Flash)</span>
                 <span id="trace-output-meta">schema=verified_qa</span>
               </div>
               <div class="trace-quote" id="trace-output-box"></div>
@@ -126,9 +126,9 @@
           <div class="entry-grid">
             <div class="entry-meta">02 / 混合檢索</div>
             <div class="entry-body">
-              <h3>BM25 + gemini-embedding-2（RRF）與 429 限流退避重試</h3>
+              <h3>BM25 + Gemini Embedding 混合檢索（RRF）與 429 限流退避重試</h3>
               <p>
-                後端透過 FastAPI 整合詞彙精確檢索（<span class="num-em">BM25</span>）與語意向量檢索（<span class="num-em">gemini-embedding-2</span>），並以倒數排名融合（<span class="num-em">RRF</span>）重新排序候選段落，兼顧專有名詞與語意召回；同時針對外部 API 的 <span class="num-em">429</span> 限流實作退避重試策略，維持高併發與批次建索引時的穩定性。
+                後端透過 FastAPI 整合詞彙精確檢索（<span class="num-em">BM25</span>）與語意向量檢索（<span class="num-em">Gemini Embedding</span> 模型），並以倒數排名融合（<span class="num-em">RRF</span>）重新排序候選段落，兼顧專有名詞與語意召回；同時針對外部 API 的 <span class="num-em">429</span> 限流實作退避重試策略，維持高併發與批次建索引時的穩定性。
               </p>
             </div>
           </div>
@@ -138,7 +138,7 @@
             <div class="entry-body">
               <h3>結構化輸出、逐字引用查核與 10 項離線自動化測試</h3>
               <p>
-                推論端採用 <span class="num-em">gemini-3.8-flash</span> 結構化輸出（Structured Outputs），強制將答案與原文逐字引文（Verbatim Quote）分離輸出，再由後端比對引文是否確實存在於檢索段落中，查核失敗即拒絕臆測。介面端以 Tailwind CSS 打造日夜雙模式 FinTech 互動體驗，並建立 <span class="num-em">10 項</span> 離線自動化測試與 <span class="num-em">GitHub Actions</span> CI 持續驗證管線正確性。
+                推論端採用 <span class="num-em">Gemini Flash</span> 模型結構化輸出（Structured Outputs），強制將答案與原文逐字引文（Verbatim Quote）分離輸出，再由後端比對引文是否確實存在於檢索段落中，查核失敗即拒絕臆測。介面端以 Tailwind CSS 打造日夜雙模式 FinTech 互動體驗，並建立 <span class="num-em">10 項</span> 離線自動化測試與 <span class="num-em">GitHub Actions</span> CI 持續驗證管線正確性。
               </p>
             </div>
           </div>
@@ -152,7 +152,7 @@
       <div class="footer-inner">
         <span>© <span id="copyright-year">2026</span> 周聿朗</span>
         <div class="footer-links">
-          <a href="https://github.com/cyl121/esg-financial-rag" target="_blank" rel="noopener noreferrer">專案 Repo ↗</a>
+          <a href="https://github.com/cyl121/esg-financial-rag#readme" target="_blank" rel="noopener noreferrer">GitHub &amp; README ↗</a>
           <a href="contact.html">聯絡</a>
         </div>
       </div>

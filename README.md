@@ -12,8 +12,8 @@
 - **極簡工程師紀實排版**：移除外部 UI 框架與多餘裝飾方框，採用純粹無彩度黑白灰視覺階層、`672px` 閱讀欄寬、細膩 `1px` 分隔線與等寬數字對齊（`tabular-nums`）。
 - **零閃白深／淺雙模式**：預設採用 `#0A0A0A` 深色模式（支援切換至 `#FCFCFC` 淺色模式），於各頁 `<head>` 內同步讀取 `localStorage` 主題偏好，避免換頁瞬間閃白。
 - **中／英雙語同頁即時切換**：`zh/` 與 `en/` 四大頁面提供一對一無縫跳轉（例如 `zh/resume.html` ↔ `en/resume.html`），並配置對應的 SEO `hreflang` 標記。
-- **互動式可驗證 RAG 查核預覽器**：於作品集分頁（`projects.html`）以原生 JavaScript 打造互動式管線追蹤預覽器，可切換檢視 `BM25 + gemini-embedding-2` 混合檢索（RRF）、`gemini-3.8-flash` 結構化引文輸出與無佐證情境防幻覺拒答軌跡。
-- **研究數據單色視覺化與克制微互動**：履歷頁內建碩士研究選擇性預測實驗覆蓋率對照條（`75.0%` 回答率／`0.92%` 錯答率 vs 同模型自我檢查 `0.0%` 覆蓋率）；全站支援相容 `prefers-reduced-motion` 的 Staggered Blur-Fade 進場淡入與閱讀聚光燈 Hover，聯絡頁亦內建支援本地瀏覽備援的一鍵複製 Email 功能。
+- **互動式可驗證 RAG 查核預覽器**：於作品集分頁（`projects.html`）以原生 JavaScript 打造互動式管線追蹤預覽器，可切換檢視 `BM25 + Gemini Embedding` 混合檢索（RRF）、`Gemini Flash` 結構化引文輸出與無佐證情境防幻覺拒答軌跡。
+- **研究數據單色視覺化、一頁式 PDF 與克制微互動**：履歷頁內建碩士研究 RCPS 風險控制實驗對照條（`1,792 題` 繁中 ESG 基準保留測試集達成 `65.6%` 作答率、`1.04%` 錯誤率與 `98.4%` 精確率，對比同模型自我檢查基線 `0.0%` 覆蓋率），並支援專屬 `@media print` 一頁式 A4 黑白列印排版與靜態 PDF（`zh/resume.pdf`、`en/resume.pdf`）；全站支援相容 `prefers-reduced-motion` 的 Staggered Blur-Fade 進場淡入與閱讀聚光燈 Hover，首頁與聯絡頁亦提供一鍵複製 Email 功能。
 
 ---
 
@@ -25,13 +25,15 @@ personal-website/
 ├── style.css           # 共用極簡紀實風設計系統（深／淺色變數、微互動與 RWD）
 ├── README.md           # 專案說明文件
 ├── zh/                 # 繁體中文版頁面
-│   ├── index.html      # 個人定位、實習狀態與精選研究／代表作索引
+│   ├── index.html      # 個人定位、實習狀態、Email 與精選研究／代表作索引
 │   ├── resume.html     # 碩士研究方向（含實驗對照條）、學歷、經歷與技術專長
+│   ├── resume.pdf      # 一頁式 A4 中文履歷 PDF
 │   ├── projects.html   # esg-financial-rag 互動查核預覽器與三段式工程拆解
 │   └── contact.html    # 實習狀態、一鍵複製 Email 與聯絡名錄
 └── en/                 # English pages (1-to-1 bilingual mirror)
     ├── index.html
     ├── resume.html
+    ├── resume.pdf      # One-page A4 English resume PDF
     ├── projects.html
     └── contact.html
 ```

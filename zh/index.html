@@ -63,31 +63,49 @@
         </div>
 
         <p class="intro-bio">
-          目前就讀於朝陽科技大學資訊管理研究所。研究與工程實作聚焦於大型語言模型可靠度控制、金融與 ESG 文件可驗證 RAG 以及多步驟計算 Agent 系統，透過選擇性預測、混合檢索（BM25 + RRF）與逐字引用查核機制，壓低高風險金融數值場景中的幻覺與誤答率。
+          目前就讀於朝陽科技大學資訊管理研究所。研究與工程實作聚焦於本地多模態 RAG、保形風險控制（CRC / RCPS）與選擇性拒答，以及多步驟金融文件計算 Agent 系統，透過異質證據查核、混合檢索（BM25 + RRF）與逐字引用驗證，壓低高風險 ESG 與金融數值場景中的幻覺與誤答率。
         </p>
 
         <div class="inline-actions">
           <a href="projects.html" class="text-link">查看代表作 <span class="arrow">→</span></a>
           <a href="resume.html" class="text-link text-link-muted">瀏覽完整履歷 <span class="arrow">→</span></a>
+          <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="text-link text-link-muted">一頁式履歷 PDF ↗</a>
+        </div>
+
+        <div class="intro-email-row">
+          <span class="mono">Email</span>
+          <a id="home-email-link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=cyl.0121haha@gmail.com" target="_blank" rel="noopener noreferrer" class="intro-email-addr">cyl.0121haha@gmail.com</a>
+          <button
+            type="button"
+            id="home-copy-email"
+            class="copy-trigger copy-trigger-sm"
+            data-email="cyl.0121haha@gmail.com"
+            data-default-label="複製"
+            data-copied-label="已複製 ✓"
+          >複製</button>
         </div>
       </section>
 
       <section class="section">
         <h2 class="section-title">精選代表作與研究</h2>
         <div class="spotlight-list">
-          <a href="projects.html" class="spotlight-row">
-            <div>
+          <div class="spotlight-row">
+            <a href="projects.html" class="row-primary-link">
               <span class="row-title">ESG 與財報可驗證問答系統</span>
               <span class="row-sub mono">esg-financial-rag</span>
-            </div>
-            <span class="row-meta">BM25 + RRF · 引用查核 <span class="arrow">→</span></span>
-          </a>
+            </a>
+            <span class="row-actions-meta">
+              <a href="projects.html">架構拆解 <span class="arrow">→</span></a>
+              <span class="row-actions-sep" aria-hidden="true">/</span>
+              <a href="https://github.com/cyl121/esg-financial-rag#readme" target="_blank" rel="noopener noreferrer">GitHub &amp; README <span class="arrow arrow-up-right">↗</span></a>
+            </span>
+          </div>
 
           <a href="resume.html#research" class="spotlight-row">
             <div>
-              <span class="row-title">金融／ESG 數值問答之可靠度控制</span>
+              <span class="row-title">繁體中文 ESG 報告之風險可控本地多模態 RAG</span>
             </div>
-            <span class="row-meta">0.92% 錯答率 @ 75% 覆蓋率 <span class="arrow">→</span></span>
+            <span class="row-meta">1.04% 錯誤率 · 65.6% 作答率 · 98.4% 精確率 <span class="arrow">→</span></span>
           </a>
 
           <a href="resume.html#research" class="spotlight-row">
@@ -109,7 +127,7 @@
 
           <a href="resume.html#education" class="spotlight-row milestone-row">
             <span class="milestone-year">2026</span>
-            <span class="milestone-text">就讀朝陽科技大學 資訊管理研究所碩士班，並擔任國科會計畫研究助教</span>
+            <span class="milestone-text">就讀朝陽科技大學 資訊管理研究所碩士班，並擔任國科會計畫兼任研究助理</span>
           </a>
 
           <a href="resume.html#experience" class="spotlight-row milestone-row">
@@ -126,6 +144,7 @@
       <div class="footer-inner">
         <span>© <span id="copyright-year">2026</span> 周聿朗</span>
         <div class="footer-links">
+          <a id="footer-email-link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=cyl.0121haha@gmail.com" target="_blank" rel="noopener noreferrer" class="mono">cyl.0121haha@gmail.com</a>
           <a href="https://github.com/cyl121" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           <a href="contact.html">聯絡</a>
         </div>
@@ -137,6 +156,49 @@
     (function () {
       var yEl = document.getElementById("copyright-year");
       if (yEl) yEl.textContent = new Date().getFullYear();
+
+      if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+        ["home-email-link", "footer-email-link"].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) {
+            el.setAttribute("href", "mailto:cyl.0121haha@gmail.com");
+            el.removeAttribute("target");
+            el.removeAttribute("rel");
+          }
+        });
+      }
+
+      var copyBtn = document.getElementById("home-copy-email");
+      if (copyBtn) {
+        var timer = null;
+        var markCopied = function () {
+          copyBtn.textContent = copyBtn.getAttribute("data-copied-label");
+          copyBtn.classList.add("copied");
+          if (timer) clearTimeout(timer);
+          timer = setTimeout(function () {
+            copyBtn.textContent = copyBtn.getAttribute("data-default-label");
+            copyBtn.classList.remove("copied");
+          }, 2000);
+        };
+        var fallbackCopy = function (text) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); markCopied(); } catch (e) {}
+          document.body.removeChild(ta);
+        };
+        copyBtn.addEventListener("click", function () {
+          var email = copyBtn.getAttribute("data-email");
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(markCopied).catch(function () { fallbackCopy(email); });
+          } else {
+            fallbackCopy(email);
+          }
+        });
+      }
 
       var themeBtn = document.getElementById("theme-toggle");
       if (themeBtn) {

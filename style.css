@@ -77,7 +77,7 @@ body {
   flex-direction: column;
   background-color: var(--bg);
   color: var(--fg);
-  font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: 'Inter', 'Noto Sans TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 0.9375rem;
   line-height: 1.7;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
@@ -1047,5 +1047,315 @@ html[data-theme="light"] .theme-toggle .icon-moon {
 
   .contact-key {
     width: auto;
+  }
+
+  .page-head-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ==========================================================================
+   Home Direct Email Strip, Dual-Link Rows & Resume Print Controls
+   ========================================================================== */
+.intro-email-row {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  font-size: 0.8125rem;
+  color: var(--fg-subtle);
+}
+
+.intro-email-addr {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8125rem;
+  color: var(--fg-muted);
+}
+
+.intro-email-addr:hover {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.copy-trigger-sm {
+  font-size: 0.74rem;
+  padding: 2px 8px;
+}
+
+.row-primary-link {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+
+.row-primary-link:hover .row-title {
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 4px;
+}
+
+.row-actions-meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--fg-subtle);
+  flex-shrink: 0;
+}
+
+.row-actions-meta a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--fg-subtle);
+  transition: color 0.15s ease;
+  white-space: nowrap;
+}
+
+.row-actions-meta a:hover {
+  color: var(--fg);
+}
+
+.row-actions-sep {
+  opacity: 0.4;
+}
+
+.page-head-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin-bottom: 8px;
+}
+
+.page-head-top h1 {
+  margin: 0;
+}
+
+.page-head-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.print-cv-header {
+  display: none;
+}
+
+/* ==========================================================================
+   One-Page A4 Print / PDF Resume Layout
+   ========================================================================== */
+@page {
+  size: A4 portrait;
+  margin: 10mm 13.5mm;
+}
+
+@media print {
+  :root,
+  html[data-theme="dark"],
+  html[data-theme="light"] {
+    --bg: #FFFFFF;
+    --bg-subtle: #F5F5F5;
+    --bg-elevated: #EAEAEA;
+    --fg: #111111;
+    --fg-muted: #2E2E2E;
+    --fg-subtle: #555555;
+    --border: #D4D4D4;
+    --border-strong: #888888;
+    --bar-fill: #111111;
+    --bar-track: #E5E5E5;
+    color-scheme: light;
+  }
+
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+    font-size: 8.5pt !important;
+    line-height: 1.38 !important;
+    min-height: auto !important;
+  }
+
+  .stagger > * {
+    animation: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+
+  .site-header,
+  .site-footer,
+  .no-print {
+    display: none !important;
+  }
+
+  .container {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  main {
+    padding: 0 !important;
+  }
+
+  .print-cv-header {
+    display: flex !important;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    border-bottom: 1.5px solid #111111;
+  }
+
+  .print-cv-name {
+    margin: 0 0 3px;
+    font-size: 15.5pt;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: #111111;
+    line-height: 1.2;
+  }
+
+  .print-cv-role {
+    margin: 0;
+    font-size: 8.6pt;
+    color: #333333;
+  }
+
+  .print-cv-contact {
+    text-align: right;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 7.8pt;
+    line-height: 1.5;
+    color: #333333;
+    white-space: nowrap;
+  }
+
+  .section {
+    margin-top: 8px !important;
+    padding-top: 6px !important;
+    border-top: 1px solid #D4D4D4 !important;
+    break-inside: avoid;
+  }
+
+  .section:first-of-type {
+    margin-top: 4px !important;
+    padding-top: 4px !important;
+    border-top: none !important;
+  }
+
+  .section-title {
+    margin: 0 0 5px !important;
+    font-size: 8.2pt !important;
+    font-weight: 600 !important;
+    color: #111111 !important;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .entry-list {
+    gap: 6px !important;
+  }
+
+  .entry-spotlight-list {
+    margin: 0 !important;
+    gap: 4px !important;
+  }
+
+  .entry-grid,
+  .entry-spotlight-row {
+    grid-template-columns: 92px 1fr !important;
+    gap: 3px 14px !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    opacity: 1 !important;
+    break-inside: avoid;
+  }
+
+  .entry-meta {
+    font-size: 7.6pt !important;
+    color: #555555 !important;
+    line-height: 1.45 !important;
+  }
+
+  .entry-body h3 {
+    margin: 0 0 2px !important;
+    font-size: 8.8pt !important;
+    font-weight: 600 !important;
+    color: #111111 !important;
+    line-height: 1.32 !important;
+  }
+
+  .entry-body p,
+  .skill-line {
+    font-size: 8.15pt !important;
+    line-height: 1.38 !important;
+    color: #2E2E2E !important;
+  }
+
+  .entry-body .entry-link {
+    margin-top: 3px !important;
+    font-size: 7.8pt !important;
+    color: #111111 !important;
+    text-decoration: none !important;
+  }
+
+  .entry-body .entry-link::after {
+    content: " (" attr(href) ")";
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 7.2pt;
+    color: #555555;
+  }
+
+  .benchmark-box {
+    margin-top: 6px !important;
+    padding: 5px 0 5px 10px !important;
+    gap: 5px !important;
+    border-left: 1.5px solid #888888 !important;
+  }
+
+  .benchmark-caption {
+    font-size: 7.4pt !important;
+    color: #555555 !important;
+  }
+
+  .benchmark-row {
+    gap: 3px !important;
+  }
+
+  .benchmark-label {
+    font-size: 8pt !important;
+  }
+
+  .benchmark-stat {
+    font-size: 7.4pt !important;
+  }
+
+  .benchmark-track,
+  .benchmark-fill {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .benchmark-track {
+    height: 4px !important;
+    background-color: #E5E5E5 !important;
+  }
+
+  .benchmark-fill {
+    background-color: #111111 !important;
+  }
+
+  .skills-spec {
+    gap: 5px !important;
   }
 }

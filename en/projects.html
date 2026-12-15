@@ -59,7 +59,7 @@
 
         <div class="project-meta-line">
           <span class="project-stack-text">Python · FastAPI · Gemini API · BM25 + RRF · Structured Outputs · Tailwind CSS · GitHub Actions</span>
-          <a href="https://github.com/cyl121/esg-financial-rag" target="_blank" rel="noopener noreferrer" class="text-link">GitHub Repository ↗</a>
+          <a href="https://github.com/cyl121/esg-financial-rag#readme" target="_blank" rel="noopener noreferrer" class="text-link">GitHub Code &amp; README ↗</a>
         </div>
       </section>
 
@@ -83,7 +83,7 @@
 
             <div class="trace-stage">
               <div class="trace-stage-head">
-                <span>01 / Hybrid Retrieval (BM25 + gemini-embedding-2 · RRF)</span>
+                <span>01 / Hybrid Retrieval (BM25 + Gemini Embedding · RRF)</span>
                 <span id="trace-retrieval-meta">rrf=0.0325 · BM25 #1 · Dense #1</span>
               </div>
               <div class="trace-code" id="trace-retrieval-code"></div>
@@ -91,7 +91,7 @@
 
             <div class="trace-stage">
               <div class="trace-stage-head">
-                <span>02 / Structured Output (gemini-3.8-flash)</span>
+                <span>02 / Structured Output (Gemini Flash)</span>
                 <span id="trace-output-meta">answer + verbatim_quote</span>
               </div>
               <div class="trace-quote" id="trace-output-box"></div>
@@ -126,9 +126,9 @@
           <div class="entry-grid">
             <div class="entry-meta">02 / Retrieval</div>
             <div class="entry-body">
-              <h3>BM25 + gemini-embedding-2 (RRF) &amp; 429 rate-limit backoff</h3>
+              <h3>BM25 + Gemini Embedding (RRF) &amp; 429 rate-limit backoff</h3>
               <p>
-                Built a FastAPI backend fusing lexical search (<span class="num-em">BM25</span>) and dense semantic embeddings (<span class="num-em">gemini-embedding-2</span>) via Reciprocal Rank Fusion (<span class="num-em">RRF</span>) to preserve both exact term matching and semantic recall. Added exponential backoff retry handling for API <span class="num-em">429</span> rate limits to ensure reliable indexing and query execution.
+                Built a FastAPI backend fusing lexical search (<span class="num-em">BM25</span>) and dense semantic embeddings (<span class="num-em">Gemini Embedding</span>) via Reciprocal Rank Fusion (<span class="num-em">RRF</span>) to preserve both exact term matching and semantic recall. Added exponential backoff retry handling for API <span class="num-em">429</span> rate limits to ensure reliable indexing and query execution.
               </p>
             </div>
           </div>
@@ -138,7 +138,7 @@
             <div class="entry-body">
               <h3>Structured outputs, verbatim citation check &amp; CI automation</h3>
               <p>
-                Uses <span class="num-em">gemini-3.8-flash</span> Structured Outputs to separate each claim from its exact supporting quote, then runs deterministic substring verification against retrieved passages to prevent hallucinations. Paired with a light/dark Tailwind CSS FinTech interface, <span class="num-em">10</span> offline automated tests, and <span class="num-em">GitHub Actions</span> CI.
+                Uses <span class="num-em">Gemini Flash</span> Structured Outputs to separate each claim from its exact supporting quote, then runs deterministic substring verification against retrieved passages to prevent hallucinations. Paired with a light/dark Tailwind CSS FinTech interface, <span class="num-em">10</span> offline automated tests, and <span class="num-em">GitHub Actions</span> CI.
               </p>
             </div>
           </div>
@@ -152,7 +152,7 @@
       <div class="footer-inner">
         <span>© <span id="copyright-year">2026</span> Yu-Lang Chou</span>
         <div class="footer-links">
-          <a href="https://github.com/cyl121/esg-financial-rag" target="_blank" rel="noopener noreferrer">Repository ↗</a>
+          <a href="https://github.com/cyl121/esg-financial-rag#readme" target="_blank" rel="noopener noreferrer">GitHub &amp; README ↗</a>
           <a href="contact.html">Contact</a>
         </div>
       </div>

@@ -63,31 +63,49 @@
         </div>
 
         <p class="intro-bio">
-          Graduate researcher in Information Management at Chaoyang University of Technology. I focus on LLM reliability control, verifiable RAG for financial and ESG disclosures, and multi-step financial calculation agents—combining selective prediction, hybrid retrieval (BM25 + RRF), and verbatim citation verification to bound errors in high-stakes numerical workflows.
+          Graduate researcher in Information Management at Chaoyang University of Technology. I focus on local multimodal RAG, conformal risk control (CRC / RCPS) with selective abstention, and multi-step financial calculation agents—combining error-diverse verification, hybrid retrieval (BM25 + RRF), and verbatim citation checks to bound numerical errors in high-stakes ESG and financial workflows.
         </p>
 
         <div class="inline-actions">
           <a href="projects.html" class="text-link">View Featured Work <span class="arrow">→</span></a>
           <a href="resume.html" class="text-link text-link-muted">Full Resume <span class="arrow">→</span></a>
+          <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="text-link text-link-muted">One-Page PDF ↗</a>
+        </div>
+
+        <div class="intro-email-row">
+          <span class="mono">Email</span>
+          <a id="home-email-link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=cyl.0121haha@gmail.com" target="_blank" rel="noopener noreferrer" class="intro-email-addr">cyl.0121haha@gmail.com</a>
+          <button
+            type="button"
+            id="home-copy-email"
+            class="copy-trigger copy-trigger-sm"
+            data-email="cyl.0121haha@gmail.com"
+            data-default-label="Copy"
+            data-copied-label="Copied ✓"
+          >Copy</button>
         </div>
       </section>
 
       <section class="section">
         <h2 class="section-title">Selected Work &amp; Research</h2>
         <div class="spotlight-list">
-          <a href="projects.html" class="spotlight-row">
-            <div>
+          <div class="spotlight-row">
+            <a href="projects.html" class="row-primary-link">
               <span class="row-title">Verifiable ESG &amp; Financial Q&amp;A</span>
               <span class="row-sub mono">esg-financial-rag</span>
-            </div>
-            <span class="row-meta">BM25 + RRF · Verifiable RAG <span class="arrow">→</span></span>
-          </a>
+            </a>
+            <span class="row-actions-meta">
+              <a href="projects.html">Case Study <span class="arrow">→</span></a>
+              <span class="row-actions-sep" aria-hidden="true">/</span>
+              <a href="https://github.com/cyl121/esg-financial-rag#readme" target="_blank" rel="noopener noreferrer">GitHub &amp; README <span class="arrow arrow-up-right">↗</span></a>
+            </span>
+          </div>
 
           <a href="resume.html#research" class="spotlight-row">
             <div>
-              <span class="row-title">Reliability Control for Financial Numerical QA</span>
+              <span class="row-title">Risk-Controlled Local Multimodal RAG for ESG Reports</span>
             </div>
-            <span class="row-meta">0.92% Error @ 75% Coverage <span class="arrow">→</span></span>
+            <span class="row-meta">1.04% Error · 65.6% Cov. · 98.4% Prec. <span class="arrow">→</span></span>
           </a>
 
           <a href="resume.html#research" class="spotlight-row">
@@ -109,7 +127,7 @@
 
           <a href="resume.html#education" class="spotlight-row milestone-row">
             <span class="milestone-year">2026</span>
-            <span class="milestone-text">Started M.S. in Information Management at CYUT; NSTC Research &amp; Programming TA</span>
+            <span class="milestone-text">Started M.S. in Information Management at CYUT; NSTC Research Assistant &amp; Programming TA</span>
           </a>
 
           <a href="resume.html#experience" class="spotlight-row milestone-row">
@@ -126,6 +144,7 @@
       <div class="footer-inner">
         <span>© <span id="copyright-year">2026</span> Yu-Lang Chou</span>
         <div class="footer-links">
+          <a id="footer-email-link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=cyl.0121haha@gmail.com" target="_blank" rel="noopener noreferrer" class="mono">cyl.0121haha@gmail.com</a>
           <a href="https://github.com/cyl121" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           <a href="contact.html">Contact</a>
         </div>
@@ -137,6 +156,49 @@
     (function () {
       var yEl = document.getElementById("copyright-year");
       if (yEl) yEl.textContent = new Date().getFullYear();
+
+      if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+        ["home-email-link", "footer-email-link"].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) {
+            el.setAttribute("href", "mailto:cyl.0121haha@gmail.com");
+            el.removeAttribute("target");
+            el.removeAttribute("rel");
+          }
+        });
+      }
+
+      var copyBtn = document.getElementById("home-copy-email");
+      if (copyBtn) {
+        var timer = null;
+        var markCopied = function () {
+          copyBtn.textContent = copyBtn.getAttribute("data-copied-label");
+          copyBtn.classList.add("copied");
+          if (timer) clearTimeout(timer);
+          timer = setTimeout(function () {
+            copyBtn.textContent = copyBtn.getAttribute("data-default-label");
+            copyBtn.classList.remove("copied");
+          }, 2000);
+        };
+        var fallbackCopy = function (text) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); markCopied(); } catch (e) {}
+          document.body.removeChild(ta);
+        };
+        copyBtn.addEventListener("click", function () {
+          var email = copyBtn.getAttribute("data-email");
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(markCopied).catch(function () { fallbackCopy(email); });
+          } else {
+            fallbackCopy(email);
+          }
+        });
+      }
 
       var themeBtn = document.getElementById("theme-toggle");
       if (themeBtn) {

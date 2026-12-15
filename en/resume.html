@@ -53,8 +53,27 @@
 
   <main>
     <div class="container stagger">
-      <section class="page-head">
-        <h1>Resume</h1>
+      <!-- Print / PDF Resume Header (hidden on screen) -->
+      <header class="print-cv-header">
+        <div>
+          <h1 class="print-cv-name">Yu-Lang Chou (周聿朗)</h1>
+          <p class="print-cv-role">M.S. in Information Management, CYUT | LLM Reliability · Verifiable RAG · FinTech AI</p>
+        </div>
+        <div class="print-cv-contact">
+          <div>cyl.0121haha@gmail.com</div>
+          <div>github.com/cyl121</div>
+          <div>cyl121.github.io/personal-website</div>
+        </div>
+      </header>
+
+      <section class="page-head no-print">
+        <div class="page-head-top">
+          <h1>Resume</h1>
+          <div class="page-head-actions">
+            <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="text-link">One-Page PDF ↗</a>
+            <button type="button" id="print-cv-btn" class="copy-trigger">Print / Save PDF</button>
+          </div>
+        </div>
         <p>Graduate research in LLM reliability and financial calculation agents, education, teaching &amp; competition honors, and technical stack.</p>
       </section>
 
@@ -63,28 +82,28 @@
         <h2 class="section-title">Master's Research</h2>
         <div class="entry-list">
           <article class="entry-grid">
-            <div class="entry-meta">Study 01<br />Finalized</div>
+            <div class="entry-meta">Study 01<br />Working Draft</div>
             <div class="entry-body">
-              <h3>Reliability Control for Financial &amp; ESG Numerical QA</h3>
+              <h3>Risk-Controlled Local Multimodal RAG for Traditional Chinese ESG Reports</h3>
               <p>
-                Constructed a structured "Numerical Fact Store" as a second-opinion verifier and trained a Router for selective prediction to bound error rates. Across <span class="num-em">1,195</span> test queries under a <span class="num-em">2%</span> risk cap, a local <span class="num-em">8B</span> model (Qwen) achieved a <span class="num-em">0.92%</span> error rate while maintaining <span class="num-em">75%</span> coverage (far outperforming same-model self-verification at <span class="num-em">0%</span> coverage); comparative experiments on <span class="num-em">Qwen4-35B</span> are currently underway.
+                Built a 14-version Traditional Chinese ESG benchmark (<span class="num-em">1,792</span> human-verified queries across 119 reports) for local <span class="num-em">8B</span> VLMs (qwen3-vl:8b) on a single 16 GB GPU. Paired page readers with a coordinate-traceable PDF text-layer numeric fact store and a cross-family 12B VLM reviewer, gated by a logistic selector and <span class="num-em">RCPS</span> (<span class="num-em">2%</span> risk cap): while simple same-model checks abstain on all queries (<span class="num-em">0%</span> coverage), our pipeline achieves a <span class="num-em">1.04%</span> error rate at <span class="num-em">65.6%</span> coverage (<span class="num-em">98.4%</span> precision) on holdout evaluation and keeps error rates <span class="num-em">&le; 1%</span> across three 8B VLM backbones.
               </p>
 
-              <div class="benchmark-box" aria-label="Qwen-8B selective prediction empirical comparison">
-                <div class="benchmark-caption">Qwen-8B · 1,195 Queries (Coverage under 2.0% Risk Cap)</div>
+              <div class="benchmark-box" aria-label="qwen3-vl:8b RCPS risk control empirical comparison">
+                <div class="benchmark-caption">qwen3-vl:8b · RCPS 2.0% Risk Cap (1,792-Query Zh-TW ESG Benchmark Holdout)</div>
                 <div class="benchmark-row">
                   <div class="benchmark-label">
-                    <span class="benchmark-name">Fact Store + Router Selective Prediction</span>
-                    <span class="benchmark-stat">75.0% coverage · 0.92% error</span>
+                    <span class="benchmark-name">Error-Diverse Sources (Fact Store + VLM Reviewer) + RCPS</span>
+                    <span class="benchmark-stat">65.6% coverage · 1.04% error (98.4% prec.)</span>
                   </div>
                   <div class="benchmark-track">
-                    <div class="benchmark-fill" style="width: 75%;"></div>
+                    <div class="benchmark-fill" style="width: 65.6%;"></div>
                   </div>
                 </div>
                 <div class="benchmark-row">
                   <div class="benchmark-label">
-                    <span class="benchmark-name-muted">Same-Model Self-Verification Baseline</span>
-                    <span class="benchmark-stat">0.0% coverage</span>
+                    <span class="benchmark-name-muted">Simple Same-Model Baselines (Confidence / K=3 / Counterfactual)</span>
+                    <span class="benchmark-stat">0.0% coverage (abstain all)</span>
                   </div>
                   <div class="benchmark-track">
                     <div class="benchmark-fill" style="width: 0%;"></div>
@@ -106,15 +125,32 @@
         </div>
       </section>
 
+      <!-- Selected Project -->
+      <section id="projects" class="section">
+        <h2 class="section-title">Selected Project</h2>
+        <div class="entry-list">
+          <article class="entry-grid">
+            <div class="entry-meta">Open Source<br />FastAPI · RAG</div>
+            <div class="entry-body">
+              <h3>Verifiable ESG &amp; Financial Q&amp;A System (esg-financial-rag)</h3>
+              <p>
+                Built a FastAPI pipeline combining <span class="num-em">BM25 + Gemini Embedding</span> hybrid retrieval (RRF) with <span class="num-em">429</span> rate-limit backoff; enforces <span class="num-em">Gemini Flash</span> structured outputs and deterministic verbatim citation checks to prevent hallucinations, backed by a dual-theme FinTech UI, <span class="num-em">10</span> offline tests, and GitHub Actions CI.
+              </p>
+              <a href="https://github.com/cyl121/esg-financial-rag" target="_blank" rel="noopener noreferrer" class="text-link entry-link">GitHub Code &amp; README ↗</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <!-- Education -->
       <section id="education" class="section">
         <h2 class="section-title">Education</h2>
         <div class="entry-list">
           <div class="entry-grid">
-            <div class="entry-meta">2026 — 2028</div>
+            <div class="entry-meta">2026 — Present</div>
             <div class="entry-body">
               <h3>M.S. in Information Management, Chaoyang University of Technology</h3>
-              <p>Expected 2027–2028</p>
+              <p>Expected Graduation: 2028</p>
             </div>
           </div>
 
@@ -133,9 +169,9 @@
         <h2 class="section-title">Teaching, Capstone &amp; Competitions</h2>
         <div class="entry-spotlight-list">
           <div class="entry-spotlight-row">
-            <div class="entry-meta">2026 — Now</div>
+            <div class="entry-meta">2026 — Present</div>
             <div class="entry-body">
-              <h3>NSTC Research Project Assistant &amp; Undergraduate Programming TA</h3>
+              <h3>NSTC Part-Time Research Assistant &amp; Undergraduate Programming Teaching Assistant</h3>
             </div>
           </div>
 
@@ -182,7 +218,7 @@
           <div class="entry-grid">
             <div class="entry-meta">AI / LLM</div>
             <div class="skill-line">
-              RAG Architecture · Hybrid Search (BM25 + RRF) · Local Open-Source LLM Inference (Qwen) · Selective Prediction &amp; Routing · Multi-Step Agents &amp; Tool Calling · Anti-Hallucination &amp; Citation Verification · Gemini API · Structured Outputs
+              Multimodal RAG · Conformal Risk Control (CRC / RCPS) &amp; Selective Abstention · Hybrid Retrieval (BM25 + bge-m3 + RRF) · Local VLM / LLM Inference (Qwen3-VL / Gemma) · Multi-Step Agents &amp; Tool Calling · Citation Verification · Gemini API · Structured Outputs
             </div>
           </div>
 
@@ -220,6 +256,13 @@
     (function () {
       var yEl = document.getElementById("copyright-year");
       if (yEl) yEl.textContent = new Date().getFullYear();
+
+      var printBtn = document.getElementById("print-cv-btn");
+      if (printBtn) {
+        printBtn.addEventListener("click", function () {
+          window.print();
+        });
+      }
 
       var themeBtn = document.getElementById("theme-toggle");
       if (themeBtn) {

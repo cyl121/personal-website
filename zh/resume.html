@@ -53,8 +53,27 @@
 
   <main>
     <div class="container stagger">
-      <section class="page-head">
-        <h1>履歷</h1>
+      <!-- 列印／PDF 專用頂部標頭（螢幕隱藏） -->
+      <header class="print-cv-header">
+        <div>
+          <h1 class="print-cv-name">周聿朗 (Yu-Lang Chou)</h1>
+          <p class="print-cv-role">朝陽科技大學 資訊管理研究所碩士生｜LLM 可靠度控制 · 可驗證 RAG · FinTech AI</p>
+        </div>
+        <div class="print-cv-contact">
+          <div>cyl.0121haha@gmail.com</div>
+          <div>github.com/cyl121</div>
+          <div>cyl121.github.io/personal-website</div>
+        </div>
+      </header>
+
+      <section class="page-head no-print">
+        <div class="page-head-top">
+          <h1>履歷</h1>
+          <div class="page-head-actions">
+            <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="text-link">開啟一頁式 PDF ↗</a>
+            <button type="button" id="print-cv-btn" class="copy-trigger">列印 / 另存 PDF</button>
+          </div>
+        </div>
         <p>碩士階段 LLM 可靠度與金融 Agent 研究、學歷背景、教學與競賽實績，以及技術專長。</p>
       </section>
 
@@ -63,28 +82,28 @@
         <h2 class="section-title">碩士研究方向</h2>
         <div class="entry-list">
           <article class="entry-grid">
-            <div class="entry-meta">研究一<br />已定稿</div>
+            <div class="entry-meta">研究一<br />初稿完成</div>
             <div class="entry-body">
-              <h3>金融／ESG 數值問答之可靠度控制</h3>
+              <h3>繁體中文 ESG 報告之風險可控本地多模態 RAG</h3>
               <p>
-                建置「數字事實庫」作為第二意見，並訓練路由器（Router）實作選擇性預測以壓低錯答率。於 <span class="num-em">1,195 題</span> 測試中，在 <span class="num-em">2%</span> 錯誤上限下讓本地 <span class="num-em">8B</span> 模型（Qwen）僅出錯 <span class="num-em">0.92%</span> 並維持 <span class="num-em">75%</span> 回答率（遠優於同模型自我檢查的 <span class="num-em">0%</span> 覆蓋率）；現正進行 <span class="num-em">Qwen4-35B</span> 對照實驗。
+                針對單張 16 GB GPU 本地 8B 視覺語言模型（qwen3-vl:8b）於 ESG 圖表與表格問答之錯答風險，建置 14 版共 <span class="num-em">1,792 題</span> 人工核對繁中 ESG 基準（119 份報告）。結合「PDF 文字層座標數字事實庫」與「跨家族 12B VLM 覆核」異質證據，搭配邏輯斯選擇器與 <span class="num-em">RCPS</span>（<span class="num-em">2%</span> 錯誤上限）校準：在同模型自我檢查基線全數拒答（<span class="num-em">0%</span> 覆蓋率）下，達成 <span class="num-em">1.04%</span> 錯誤率、<span class="num-em">65.6%</span> 作答率與 <span class="num-em">98.4%</span> 選擇性精確率，並於三款 8B VLM 骨幹驗證錯誤率皆 <span class="num-em">&le; 1%</span>。
               </p>
 
-              <div class="benchmark-box" aria-label="Qwen-8B 選擇性預測實驗對照數據">
-                <div class="benchmark-caption">Qwen-8B · 1,195 題測試（2.0% 錯誤上限條件下覆蓋率對照）</div>
+              <div class="benchmark-box" aria-label="qwen3-vl:8b RCPS 風險控制實驗對照數據">
+                <div class="benchmark-caption">qwen3-vl:8b · RCPS 2.0% 錯誤上限校準（1,792 題繁中 ESG 基準保留測試集）</div>
                 <div class="benchmark-row">
                   <div class="benchmark-label">
-                    <span class="benchmark-name">數字事實庫 + Router 選擇性預測</span>
-                    <span class="benchmark-stat">75.0% 回答率 · 0.92% 錯答率</span>
+                    <span class="benchmark-name">異質證據（數字事實庫 + 跨模型覆核）+ RCPS</span>
+                    <span class="benchmark-stat">65.6% 作答率 · 1.04% 錯誤率（98.4% 精確率）</span>
                   </div>
                   <div class="benchmark-track">
-                    <div class="benchmark-fill" style="width: 75%;"></div>
+                    <div class="benchmark-fill" style="width: 65.6%;"></div>
                   </div>
                 </div>
                 <div class="benchmark-row">
                   <div class="benchmark-label">
-                    <span class="benchmark-name-muted">同模型自我檢查（Self-Verification）</span>
-                    <span class="benchmark-stat">0.0% 覆蓋率</span>
+                    <span class="benchmark-name-muted">同模型自我檢查基線（信心分數 / K=3 自洽 / 反事實）</span>
+                    <span class="benchmark-stat">0.0% 覆蓋率（全數拒答）</span>
                   </div>
                   <div class="benchmark-track">
                     <div class="benchmark-fill" style="width: 0%;"></div>
@@ -106,15 +125,32 @@
         </div>
       </section>
 
+      <!-- 精選專案 -->
+      <section id="projects" class="section">
+        <h2 class="section-title">精選專案</h2>
+        <div class="entry-list">
+          <article class="entry-grid">
+            <div class="entry-meta">開源系統<br />FastAPI · RAG</div>
+            <div class="entry-body">
+              <h3>ESG 與財報可驗證問答系統（esg-financial-rag）</h3>
+              <p>
+                以 FastAPI 實作 <span class="num-em">BM25 + Gemini Embedding</span> 混合檢索（RRF）與 <span class="num-em">429</span> 限流退避重試；結合 <span class="num-em">Gemini Flash</span> 結構化輸出與原文逐字引用查核防範幻覺，配備 Tailwind CSS 雙模式 FinTech 介面、<span class="num-em">10 項</span> 離線自動化測試與 GitHub Actions CI。
+              </p>
+              <a href="https://github.com/cyl121/esg-financial-rag" target="_blank" rel="noopener noreferrer" class="text-link entry-link">GitHub 程式碼與 README ↗</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <!-- 學歷 -->
       <section id="education" class="section">
         <h2 class="section-title">學歷</h2>
         <div class="entry-list">
           <div class="entry-grid">
-            <div class="entry-meta">2026 — 2028</div>
+            <div class="entry-meta">2026 — 至今</div>
             <div class="entry-body">
               <h3>朝陽科技大學 資訊管理研究所 碩士</h3>
-              <p>預計 2027–2028 畢業</p>
+              <p>預計 2028 年畢業</p>
             </div>
           </div>
 
@@ -135,7 +171,7 @@
           <div class="entry-spotlight-row">
             <div class="entry-meta">2026 — 至今</div>
             <div class="entry-body">
-              <h3>國科會計畫研究助教 &amp; 大學部程式設計課程助教</h3>
+              <h3>國科會計畫兼任研究助理 &amp; 大學部程式設計教學助教</h3>
             </div>
           </div>
 
@@ -182,7 +218,7 @@
           <div class="entry-grid">
             <div class="entry-meta">AI / LLM</div>
             <div class="skill-line">
-              RAG 系統架構 · Hybrid Search（BM25 + RRF） · 本地開源 LLM 推論（Qwen） · 選擇性預測與路由機制（Selective Prediction） · 多步驟 Agent 與工具呼叫 · 防幻覺與引用查核 · Gemini API · Structured Outputs
+              多模態 RAG 架構（Multimodal RAG） · 保形風險控制（CRC / RCPS）與選擇性拒答 · Hybrid Search（BM25 + bge-m3 + RRF） · 本地開源 VLM / LLM 推論（Qwen3-VL / Gemma） · 多步驟 Agent 與工具呼叫 · 防幻覺與引用查核 · Gemini API · Structured Outputs
             </div>
           </div>
 
@@ -220,6 +256,13 @@
     (function () {
       var yEl = document.getElementById("copyright-year");
       if (yEl) yEl.textContent = new Date().getFullYear();
+
+      var printBtn = document.getElementById("print-cv-btn");
+      if (printBtn) {
+        printBtn.addEventListener("click", function () {
+          window.print();
+        });
+      }
 
       var themeBtn = document.getElementById("theme-toggle");
       if (themeBtn) {
