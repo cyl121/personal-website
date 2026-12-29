@@ -555,6 +555,18 @@ html[data-theme="light"] .theme-toggle .icon-moon {
   font-weight: 500;
 }
 
+.entry-points {
+  margin: 6px 0 0;
+  padding-left: 1.1em;
+  font-size: 0.9rem;
+  color: var(--fg-muted);
+  line-height: 1.75;
+}
+
+.entry-points li + li {
+  margin-top: 2px;
+}
+
 /* Compact spotlight variant for Resume experience rows */
 .entry-spotlight-list {
   display: flex;
@@ -1293,6 +1305,17 @@ html[data-theme="light"] .theme-toggle .icon-moon {
     font-weight: 600 !important;
     color: #111111 !important;
     line-height: 1.32 !important;
+  }
+
+  .entry-points {
+    margin-top: 2px !important;
+    font-size: 8.15pt !important;
+    line-height: 1.38 !important;
+    color: #2E2E2E !important;
+  }
+
+  .entry-points li + li {
+    margin-top: 0 !important;
   }
 
   .entry-body p,
