@@ -54,7 +54,7 @@ html[data-theme="dark"] {
   --glass-pill-specular:
     inset 0 1px 0.5px rgba(255, 255, 255, 0.34),
     0 2px 6px rgba(0, 0, 0, 0.32);
-  --glint-color: rgba(255, 255, 255, 0.14);
+  --glint-color: rgba(255, 255, 255, 0.07);
   --stat-grad: linear-gradient(180deg, #FFFFFF 15%, #B0B8C8 100%);
 
   --bar-fill: linear-gradient(90deg, #2997FF 0%, #86C5FF 100%);
@@ -126,7 +126,7 @@ html[data-theme="light"] {
     inset 0 1px 0.5px #FFFFFF,
     0 2px 6px rgba(0, 0, 0, 0.08),
     0 0 0 0.5px rgba(0, 0, 0, 0.05);
-  --glint-color: rgba(255, 255, 255, 0.68);
+  --glint-color: rgba(255, 255, 255, 0.42);
   --stat-grad: linear-gradient(180deg, #1D1D1F 20%, #515154 100%);
 
   --bar-fill: linear-gradient(90deg, #0071E3 0%, #2997FF 100%);
@@ -612,14 +612,12 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: block; }
 
 .glass-tile,
 .inspector,
-.benchmark-box,
 .entry-spotlight-row {
   position: relative;
 }
 
 .glass-tile::after,
 .inspector::after,
-.benchmark-box::after,
 .entry-spotlight-row::after {
   content: "";
   position: absolute;
@@ -627,9 +625,9 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: block; }
   border-radius: inherit;
   pointer-events: none;
   background: radial-gradient(
-    280px circle at var(--mx, -999px) var(--my, -999px),
+    125px circle at var(--mx, -999px) var(--my, -999px),
     var(--glint-color),
-    transparent 65%
+    transparent 60%
   );
   opacity: var(--glint-opacity, 0);
   transition: opacity 0.28s ease;
@@ -646,7 +644,6 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: block; }
   }
   .glass-tile::after,
   .inspector::after,
-  .benchmark-box::after,
   .entry-spotlight-row::after {
     display: none !important;
   }

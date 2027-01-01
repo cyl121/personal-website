@@ -36,7 +36,7 @@
   /* 2. visionOS Dynamic Specular Cursor Glint on Liquid Glass Surfaces */
   if (canHover && !prefersReducedMotion) {
     var surfaces = document.querySelectorAll(
-      ".glass-tile, .inspector, .benchmark-box, .entry-spotlight-row"
+      ".glass-tile, .inspector, .entry-spotlight-row"
     );
 
     surfaces.forEach(function (el) {
