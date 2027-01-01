@@ -19,21 +19,19 @@
   <link rel="alternate" hreflang="en" href="https://cyl121.github.io/personal-website/en/projects.html" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="index.html" class="brand">Yu-Lang Chou</a>
+  <header class="localnav">
+    <div class="container localnav-inner">
+      <a href="index.html" class="localnav-title">Yu-Lang Chou</a>
 
-      <div class="nav-right">
-        <nav class="nav-links" aria-label="Main navigation">
+      <div class="localnav-right">
+        <nav class="localnav-links" aria-label="Main navigation">
           <a href="index.html">Home</a>
           <a href="resume.html">Resume</a>
           <a href="projects.html" class="active">Projects</a>
           <a href="contact.html">Contact</a>
         </nav>
 
-        <span class="nav-divider" aria-hidden="true"></span>
-
-        <div class="nav-controls">
+        <div class="localnav-utils">
           <a href="../zh/projects.html" class="lang-switch" aria-label="切換至中文">
             <span>中</span><span class="sep">/</span><span class="active">EN</span>
           </a>
@@ -46,28 +44,50 @@
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
             </svg>
           </button>
+          <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-apple btn-apple-sm">Resume PDF</a>
         </div>
       </div>
     </div>
   </header>
 
   <main>
-    <div class="container stagger">
-      <section class="page-head">
-        <h1>Verifiable ESG &amp; Financial Q&amp;A System</h1>
-        <p>A verifiable RAG pipeline for ESG and financial disclosures, combining hybrid retrieval, structured outputs, and verbatim citation verification to prevent hallucinations.</p>
+    <div class="container">
+      <section class="apple-hero apple-hero-compact">
+        <p class="hero-kicker">FLAGSHIP OPEN SOURCE · ESG-FINANCIAL-RAG</p>
+        <h1 class="hero-display hero-display-sm">
+          <span class="tone-bright">Verifiable ESG &amp; Financial Q&amp;A.</span><br />
+          <span class="tone-muted">Hybrid retrieval, verbatim proof, zero guesswork.</span>
+        </h1>
+        <p class="hero-lead">
+          A verifiable RAG pipeline for ESG and financial disclosures, combining hybrid retrieval, structured outputs, and verbatim citation verification to prevent hallucinations.
+        </p>
 
-        <div class="project-meta-line">
-          <span class="project-stack-text">Python · FastAPI · Gemini API · BM25 + RRF · Structured Outputs · Tailwind CSS · GitHub Actions</span>
-          <a href="https://github.com/cyl121/esg-financial-rag#readme" target="_blank" rel="noopener noreferrer" class="text-link">GitHub Code &amp; README ↗</a>
+        <div class="stack-strip" aria-label="Technology stack">
+          <span class="pipe-chip">Python</span>
+          <span class="pipe-chip">FastAPI</span>
+          <span class="pipe-chip">Gemini API</span>
+          <span class="pipe-chip">BM25 + RRF</span>
+          <span class="pipe-chip">Structured Outputs</span>
+          <span class="pipe-chip">Tailwind CSS</span>
+          <span class="pipe-chip">GitHub Actions</span>
+        </div>
+
+        <div class="hero-cta-row">
+          <a href="https://github.com/cyl121/esg-financial-rag#readme" target="_blank" rel="noopener noreferrer" class="btn-apple">GitHub Code &amp; README ↗</a>
+          <a href="#architecture" class="apple-chevron">Architecture &amp; Notes <span class="chev" aria-hidden="true">›</span></a>
         </div>
       </section>
 
       <!-- Interactive RAG Pipeline Inspector -->
       <section aria-label="Interactive verifiable RAG pipeline preview">
-        <div class="inspector" id="rag-inspector">
+        <div class="inspector reveal" id="rag-inspector">
           <div class="inspector-bar">
-            <span class="inspector-title">esg-financial-rag · pipeline trace</span>
+            <div class="inspector-title-group">
+              <div class="win-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="inspector-title">esg-financial-rag · pipeline trace</span>
+            </div>
             <div class="inspector-tabs" role="tablist" aria-label="Sample query selector">
               <button type="button" class="inspector-tab active" role="tab" aria-selected="true" data-case="0">01 Emissions</button>
               <button type="button" class="inspector-tab" role="tab" aria-selected="false" data-case="1">02 Gross Margin</button>
@@ -109,39 +129,43 @@
         <p class="inspector-footnote">Switch between cases 01–03 above to inspect hybrid retrieval scoring, verbatim citation checks, and unanswerable-query abstention.</p>
       </section>
 
-      <!-- Engineering Breakdown -->
-      <section class="section">
-        <h2 class="section-title">Architecture &amp; Engineering Notes</h2>
-        <div class="entry-list">
-          <div class="entry-grid">
-            <div class="entry-meta">01 / Problem</div>
-            <div class="entry-body">
-              <h3>Exact numerical grounding in financial &amp; ESG disclosures</h3>
-              <p>
+      <!-- 3-Column Bento Liquid Glass Architecture Breakdown -->
+      <section id="architecture" class="chapter">
+        <div class="chapter-head">
+          <h2 class="chapter-title">Architecture &amp; Engineering Notes</h2>
+          <span class="chapter-sub">Hybrid retrieval, deterministic provenance, and offline CI</span>
+        </div>
+
+        <div class="arch-bento-grid">
+          <article class="glass-tile reveal">
+            <div>
+              <p class="tile-kicker">01 / Problem</p>
+              <h3 class="tile-title">Exact numerical grounding in financial &amp; ESG disclosures</h3>
+              <p class="tile-body">
                 Annual financial statements and ESG reports are dense with domain-specific metrics, fiscal years, and tabular footnotes. Dense-only retrieval frequently misses exact line-item identifiers or fiscal periods, while standard generative answers risk blending numbers across years without verifiable provenance.
               </p>
             </div>
-          </div>
+          </article>
 
-          <div class="entry-grid">
-            <div class="entry-meta">02 / Retrieval</div>
-            <div class="entry-body">
-              <h3>BM25 + Gemini Embedding (RRF) &amp; 429 rate-limit backoff</h3>
-              <p>
+          <article class="glass-tile reveal">
+            <div>
+              <p class="tile-kicker">02 / Retrieval</p>
+              <h3 class="tile-title">BM25 + Gemini Embedding (RRF) &amp; 429 rate-limit backoff</h3>
+              <p class="tile-body">
                 Built a FastAPI backend fusing lexical search (<span class="num-em">BM25</span>) and dense semantic embeddings (<span class="num-em">Gemini Embedding</span>) via Reciprocal Rank Fusion (<span class="num-em">RRF</span>) to preserve both exact term matching and semantic recall. Added exponential backoff retry handling for API <span class="num-em">429</span> rate limits to ensure reliable indexing and query execution.
               </p>
             </div>
-          </div>
+          </article>
 
-          <div class="entry-grid">
-            <div class="entry-meta">03 / Verification</div>
-            <div class="entry-body">
-              <h3>Structured outputs, verbatim citation check &amp; CI automation</h3>
-              <p>
+          <article class="glass-tile reveal">
+            <div>
+              <p class="tile-kicker">03 / Verification</p>
+              <h3 class="tile-title">Structured outputs, verbatim citation check &amp; CI automation</h3>
+              <p class="tile-body">
                 Uses <span class="num-em">Gemini Flash</span> Structured Outputs to separate each claim from its exact supporting quote, then runs deterministic substring verification against retrieved passages to prevent hallucinations. Paired with a light/dark Tailwind CSS FinTech interface, <span class="num-em">10</span> offline automated tests, and <span class="num-em">GitHub Actions</span> CI.
               </p>
             </div>
-          </div>
+          </article>
         </div>
       </section>
     </div>

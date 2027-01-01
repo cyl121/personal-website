@@ -8,10 +8,35 @@
     window.matchMedia &&
     window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  /* 1. visionOS Specular Cursor Glint on Glass Surfaces */
+  /* 1. Apple Chapter Scroll-Reveal Choreography */
+  var reveals = document.querySelectorAll(".reveal");
+  if (reveals.length) {
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+      reveals.forEach(function (el) {
+        el.classList.add("is-visible");
+      });
+    } else {
+      var io = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+      );
+      reveals.forEach(function (el) {
+        io.observe(el);
+      });
+    }
+  }
+
+  /* 2. visionOS Dynamic Specular Cursor Glint on Liquid Glass Surfaces */
   if (canHover && !prefersReducedMotion) {
     var surfaces = document.querySelectorAll(
-      ".header-inner, .inspector, .benchmark-box, .spotlight-row, .entry-spotlight-row"
+      ".glass-tile, .inspector, .benchmark-box, .entry-spotlight-row"
     );
 
     surfaces.forEach(function (el) {
@@ -45,7 +70,7 @@
     });
   }
 
-  /* 2. Apple Sliding Segmented Control for RAG Inspector Tabs */
+  /* 3. Apple Spring Sliding Segmented Control for RAG Inspector */
   var tabLists = document.querySelectorAll(".inspector-tabs");
   tabLists.forEach(function (list) {
     var tabs = list.querySelectorAll(".inspector-tab");
@@ -59,9 +84,7 @@
 
     var moveThumb = function (target, instant) {
       if (!target) return;
-      if (instant) {
-        thumb.style.transition = "none";
-      }
+      if (instant) thumb.style.transition = "none";
       thumb.style.width = target.offsetWidth + "px";
       thumb.style.transform = "translateX(" + target.offsetLeft + "px)";
       if (instant) {

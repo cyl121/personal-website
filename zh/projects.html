@@ -19,21 +19,19 @@
   <link rel="alternate" hreflang="en" href="https://cyl121.github.io/personal-website/en/projects.html" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="index.html" class="brand">周聿朗</a>
+  <header class="localnav">
+    <div class="container localnav-inner">
+      <a href="index.html" class="localnav-title">周聿朗</a>
 
-      <div class="nav-right">
-        <nav class="nav-links" aria-label="主導覽列">
+      <div class="localnav-right">
+        <nav class="localnav-links" aria-label="主導覽列">
           <a href="index.html">首頁</a>
           <a href="resume.html">履歷</a>
           <a href="projects.html" class="active">作品集</a>
           <a href="contact.html">聯絡</a>
         </nav>
 
-        <span class="nav-divider" aria-hidden="true"></span>
-
-        <div class="nav-controls">
+        <div class="localnav-utils">
           <a href="../en/projects.html" class="lang-switch" aria-label="Switch to English">
             <span class="active">中</span><span class="sep">/</span><span>EN</span>
           </a>
@@ -46,28 +44,50 @@
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
             </svg>
           </button>
+          <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-apple btn-apple-sm">履歷 PDF</a>
         </div>
       </div>
     </div>
   </header>
 
   <main>
-    <div class="container stagger">
-      <section class="page-head">
-        <h1>ESG 與財報可驗證問答系統</h1>
-        <p>面向金融與 ESG 永續報告的可驗證 RAG 管線，結合混合檢索、結構化輸出與原文逐字引用查核防範幻覺。</p>
+    <div class="container">
+      <section class="apple-hero apple-hero-compact">
+        <p class="hero-kicker">FLAGSHIP OPEN SOURCE · ESG-FINANCIAL-RAG</p>
+        <h1 class="hero-display hero-display-sm">
+          <span class="tone-bright">ESG 與財報可驗證問答系統。</span><br />
+          <span class="tone-muted">混合檢索，逐字查核，零臆測。</span>
+        </h1>
+        <p class="hero-lead">
+          面向金融與 ESG 永續報告的可驗證 RAG 管線，結合混合檢索、結構化輸出與原文逐字引用查核防範幻覺。
+        </p>
 
-        <div class="project-meta-line">
-          <span class="project-stack-text">Python · FastAPI · Gemini API · BM25 + RRF · Structured Outputs · Tailwind CSS · GitHub Actions</span>
-          <a href="https://github.com/cyl121/esg-financial-rag#readme" target="_blank" rel="noopener noreferrer" class="text-link">GitHub 程式碼與 README ↗</a>
+        <div class="stack-strip" aria-label="技術標籤">
+          <span class="pipe-chip">Python</span>
+          <span class="pipe-chip">FastAPI</span>
+          <span class="pipe-chip">Gemini API</span>
+          <span class="pipe-chip">BM25 + RRF</span>
+          <span class="pipe-chip">Structured Outputs</span>
+          <span class="pipe-chip">Tailwind CSS</span>
+          <span class="pipe-chip">GitHub Actions</span>
+        </div>
+
+        <div class="hero-cta-row">
+          <a href="https://github.com/cyl121/esg-financial-rag#readme" target="_blank" rel="noopener noreferrer" class="btn-apple">GitHub 程式碼與 README ↗</a>
+          <a href="#architecture" class="apple-chevron">架構設計與工程拆解 <span class="chev" aria-hidden="true">›</span></a>
         </div>
       </section>
 
       <!-- 互動式 RAG 檢索與引用查核預覽器 -->
       <section aria-label="可驗證 RAG 管線互動預覽">
-        <div class="inspector" id="rag-inspector">
+        <div class="inspector reveal" id="rag-inspector">
           <div class="inspector-bar">
-            <span class="inspector-title">esg-financial-rag · pipeline trace</span>
+            <div class="inspector-title-group">
+              <div class="win-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="inspector-title">esg-financial-rag · pipeline trace</span>
+            </div>
             <div class="inspector-tabs" role="tablist" aria-label="範例查詢切換">
               <button type="button" class="inspector-tab active" role="tab" aria-selected="true" data-case="0">01 碳排查核</button>
               <button type="button" class="inspector-tab" role="tab" aria-selected="false" data-case="1">02 財報毛利率</button>
@@ -84,7 +104,7 @@
             <div class="trace-stage">
               <div class="trace-stage-head">
                 <span>01 / Hybrid Retrieval (BM25 + Gemini Embedding · RRF)</span>
-                <span id="trace-retrieval-meta">rrf=0.0325 · 429 retry=0</span>
+                <span id="trace-retrieval-meta">rrf=0.0325 · BM25 #1 · Dense #1</span>
               </div>
               <div class="trace-code" id="trace-retrieval-code"></div>
             </div>
@@ -92,7 +112,7 @@
             <div class="trace-stage">
               <div class="trace-stage-head">
                 <span>02 / Structured Output (Gemini Flash)</span>
-                <span id="trace-output-meta">schema=verified_qa</span>
+                <span id="trace-output-meta">answer + verbatim_quote</span>
               </div>
               <div class="trace-quote" id="trace-output-box"></div>
             </div>
@@ -102,46 +122,50 @@
                 <span class="verify-dot" aria-hidden="true"></span>
                 <span id="trace-verify-label">VERIFIED</span>
               </span>
-              <span class="verify-note" id="trace-verify-note">逐字引用與原文段落 100% 吻合</span>
+              <span class="verify-note" id="trace-verify-note">逐字引文與原文段落 100% 吻合</span>
             </div>
           </div>
         </div>
         <p class="inspector-footnote">點擊上方 01–03 範例可檢視系統在混合檢索、結構化引文驗證與無佐證拒答情境下的執行軌跡。</p>
       </section>
 
-      <!-- 三段式工程拆解 -->
-      <section class="section">
-        <h2 class="section-title">架構設計與工程拆解</h2>
-        <div class="entry-list">
-          <div class="entry-grid">
-            <div class="entry-meta">01 / 核心問題</div>
-            <div class="entry-body">
-              <h3>金融與 ESG 文件對精確數值的嚴苛要求</h3>
-              <p>
+      <!-- 三欄式 Bento 液態玻璃工程拆解 -->
+      <section id="architecture" class="chapter">
+        <div class="chapter-head">
+          <h2 class="chapter-title">架構設計與工程拆解</h2>
+          <span class="chapter-sub">從檢索召回、引用查核到持續整合測試</span>
+        </div>
+
+        <div class="arch-bento-grid">
+          <article class="glass-tile reveal">
+            <div>
+              <p class="tile-kicker">01 / 核心問題</p>
+              <h3 class="tile-title">金融與 ESG 文件對精確數值的嚴苛要求</h3>
+              <p class="tile-body">
                 永續報告書與年報包含大量專有財務科目、年份與跨表數據。純向量檢索容易在精確詞彙與年份比對上失準，而傳統生成式問答則常見數值混用或憑空編造引用來源，無法直接應用於高風險金融查核場景。
               </p>
             </div>
-          </div>
+          </article>
 
-          <div class="entry-grid">
-            <div class="entry-meta">02 / 混合檢索</div>
-            <div class="entry-body">
-              <h3>BM25 + Gemini Embedding 混合檢索（RRF）與 429 限流退避重試</h3>
-              <p>
+          <article class="glass-tile reveal">
+            <div>
+              <p class="tile-kicker">02 / 混合檢索</p>
+              <h3 class="tile-title">BM25 + Gemini Embedding（RRF）與 429 限流退避重試</h3>
+              <p class="tile-body">
                 後端透過 FastAPI 整合詞彙精確檢索（<span class="num-em">BM25</span>）與語意向量檢索（<span class="num-em">Gemini Embedding</span> 模型），並以倒數排名融合（<span class="num-em">RRF</span>）重新排序候選段落，兼顧專有名詞與語意召回；同時針對外部 API 的 <span class="num-em">429</span> 限流實作退避重試策略，維持高併發與批次建索引時的穩定性。
               </p>
             </div>
-          </div>
+          </article>
 
-          <div class="entry-grid">
-            <div class="entry-meta">03 / 防幻覺與 CI</div>
-            <div class="entry-body">
-              <h3>結構化輸出、逐字引用查核與 10 項離線自動化測試</h3>
-              <p>
+          <article class="glass-tile reveal">
+            <div>
+              <p class="tile-kicker">03 / 防幻覺與 CI</p>
+              <h3 class="tile-title">結構化輸出、逐字引用查核與 10 項離線自動化測試</h3>
+              <p class="tile-body">
                 推論端採用 <span class="num-em">Gemini Flash</span> 模型結構化輸出（Structured Outputs），強制將答案與原文逐字引文（Verbatim Quote）分離輸出，再由後端比對引文是否確實存在於檢索段落中，查核失敗即拒絕臆測。介面端以 Tailwind CSS 打造日夜雙模式 FinTech 互動體驗，並建立 <span class="num-em">10 項</span> 離線自動化測試與 <span class="num-em">GitHub Actions</span> CI 持續驗證管線正確性。
               </p>
             </div>
-          </div>
+          </article>
         </div>
       </section>
     </div>

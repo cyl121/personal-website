@@ -19,21 +19,19 @@
   <link rel="alternate" hreflang="en" href="https://cyl121.github.io/personal-website/en/resume.html" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="index.html" class="brand">周聿朗</a>
+  <header class="localnav">
+    <div class="container localnav-inner">
+      <a href="index.html" class="localnav-title">周聿朗</a>
 
-      <div class="nav-right">
-        <nav class="nav-links" aria-label="主導覽列">
+      <div class="localnav-right">
+        <nav class="localnav-links" aria-label="主導覽列">
           <a href="index.html">首頁</a>
           <a href="resume.html" class="active">履歷</a>
           <a href="projects.html">作品集</a>
           <a href="contact.html">聯絡</a>
         </nav>
 
-        <span class="nav-divider" aria-hidden="true"></span>
-
-        <div class="nav-controls">
+        <div class="localnav-utils">
           <a href="../en/resume.html" class="lang-switch" aria-label="Switch to English">
             <span class="active">中</span><span class="sep">/</span><span>EN</span>
           </a>
@@ -46,13 +44,14 @@
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
             </svg>
           </button>
+          <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-apple btn-apple-sm">履歷 PDF</a>
         </div>
       </div>
     </div>
   </header>
 
   <main>
-    <div class="container stagger">
+    <div class="container">
       <!-- 列印／PDF 專用頂部標頭（螢幕隱藏） -->
       <header class="print-cv-header">
         <div>
@@ -66,84 +65,95 @@
         </div>
       </header>
 
-      <section class="page-head no-print">
-        <div class="page-head-top">
-          <h1>履歷</h1>
-          <div class="page-head-actions">
-            <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="text-link">開啟一頁式 PDF ↗</a>
-            <button type="button" id="print-cv-btn" class="copy-trigger">列印 / 另存 PDF</button>
-          </div>
+      <section class="apple-hero apple-hero-compact no-print">
+        <p class="hero-kicker">CURRICULUM VITAE · TECH SPECS</p>
+        <h1 class="hero-display hero-display-sm">
+          <span class="tone-bright">履歷與研究實績。</span><br />
+          <span class="tone-muted">LLM 可靠度、金融 Agent 與工程背景。</span>
+        </h1>
+        <p class="hero-lead">
+          碩士階段 LLM 可靠度與金融 Agent 研究、學歷背景、教學與競賽實績，以及技術專長。
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-apple">開啟一頁式 PDF ↗</a>
+          <button type="button" id="print-cv-btn" class="btn-glass">列印 / 另存 PDF</button>
         </div>
-        <p>碩士階段 LLM 可靠度與金融 Agent 研究、學歷背景、教學與競賽實績，以及技術專長。</p>
       </section>
 
       <!-- 碩士研究方向 -->
-      <section id="research" class="section">
+      <section id="research" class="specs-section">
         <h2 class="section-title">碩士研究方向</h2>
-        <div class="entry-list">
-          <article class="entry-grid">
-            <div class="entry-meta">研究一<br />初稿完成</div>
-            <div class="entry-body">
-              <h3>繁體中文 ESG 報告之風險可控本地多模態 RAG</h3>
-              <p>
-                針對單張 16 GB GPU 本地 8B 視覺語言模型（qwen3-vl:8b）於 ESG 圖表與表格問答之錯答風險，建置 14 版共 <span class="num-em">1,792 題</span> 人工核對繁中 ESG 基準（119 份報告）。結合「PDF 文字層座標數字事實庫」與「跨家族 12B VLM 覆核」異質證據，搭配邏輯斯選擇器與 <span class="num-em">RCPS</span>（<span class="num-em">2%</span> 錯誤上限）校準：在同模型自我檢查基線全數拒答（<span class="num-em">0%</span> 覆蓋率）下，達成 <span class="num-em">1.04%</span> 錯誤率、<span class="num-em">65.6%</span> 作答率與 <span class="num-em">98.4%</span> 選擇性精確率，並於三款 8B VLM 骨幹驗證錯誤率皆 <span class="num-em">&le; 1%</span>。
-              </p>
+        <div class="research-stack">
+          <article class="glass-tile reveal">
+            <div class="entry-grid">
+              <div class="entry-meta">研究一<br />初稿完成</div>
+              <div class="entry-body">
+                <h3>繁體中文 ESG 報告之風險可控本地多模態 RAG</h3>
+                <p>
+                  針對單張 16 GB GPU 本地 8B 視覺語言模型（qwen3-vl:8b）於 ESG 圖表與表格問答之錯答風險，建置 14 版共 <span class="num-em">1,792 題</span> 人工核對繁中 ESG 基準（119 份報告）。結合「PDF 文字層座標數字事實庫」與「跨家族 12B VLM 覆核」異質證據，搭配邏輯斯選擇器與 <span class="num-em">RCPS</span>（<span class="num-em">2%</span> 錯誤上限）校準：在同模型自我檢查基線全數拒答（<span class="num-em">0%</span> 覆蓋率）下，達成 <span class="num-em">1.04%</span> 錯誤率、<span class="num-em">65.6%</span> 作答率與 <span class="num-em">98.4%</span> 選擇性精確率，並於三款 8B VLM 骨幹驗證錯誤率皆 <span class="num-em">&le; 1%</span>。
+                </p>
 
-              <div class="benchmark-box" aria-label="qwen3-vl:8b RCPS 風險控制實驗對照數據">
-                <div class="benchmark-caption">qwen3-vl:8b · RCPS 2.0% 錯誤上限校準（1,792 題繁中 ESG 基準保留測試集）</div>
-                <div class="benchmark-row">
-                  <div class="benchmark-label">
-                    <span class="benchmark-name">異質證據（數字事實庫 + 跨模型覆核）+ RCPS</span>
-                    <span class="benchmark-stat">65.6% 作答率 · 1.04% 錯誤率（98.4% 精確率）</span>
+                <div class="benchmark-box" aria-label="qwen3-vl:8b RCPS 風險控制實驗對照數據">
+                  <div class="benchmark-caption">qwen3-vl:8b · RCPS 2.0% 錯誤上限校準（1,792 題繁中 ESG 基準保留測試集）</div>
+                  <div class="benchmark-row">
+                    <div class="benchmark-label">
+                      <span class="benchmark-name">異質證據（數字事實庫 + 跨模型覆核）+ RCPS</span>
+                      <span class="benchmark-stat">65.6% 作答率 · 1.04% 錯誤率（98.4% 精確率）</span>
+                    </div>
+                    <div class="benchmark-track">
+                      <div class="benchmark-fill" style="width: 65.6%;"></div>
+                    </div>
                   </div>
-                  <div class="benchmark-track">
-                    <div class="benchmark-fill" style="width: 65.6%;"></div>
-                  </div>
-                </div>
-                <div class="benchmark-row">
-                  <div class="benchmark-label">
-                    <span class="benchmark-name-muted">同模型自我檢查基線（信心分數 / K=3 自洽 / 反事實）</span>
-                    <span class="benchmark-stat">0.0% 覆蓋率（全數拒答）</span>
-                  </div>
-                  <div class="benchmark-track">
-                    <div class="benchmark-fill" style="width: 0%;"></div>
+                  <div class="benchmark-row">
+                    <div class="benchmark-label">
+                      <span class="benchmark-name-muted">同模型自我檢查基線（信心分數 / K=3 自洽 / 反事實）</span>
+                      <span class="benchmark-stat">0.0% 覆蓋率（全數拒答）</span>
+                    </div>
+                    <div class="benchmark-track">
+                      <div class="benchmark-fill" style="width: 0%;"></div>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </article>
 
-          <article class="entry-grid">
-            <div class="entry-meta">研究二<br />進行中</div>
-            <div class="entry-body">
-              <h3>多步驟金融文件計算 Agent</h3>
-              <p>
-                讓模型自主查詢事實庫、閱讀報告頁面與呼叫計算器解決跨表計算題，探討多步驟下的錯誤上限校準與陷阱題（錯誤前提、缺漏年度）防禦；已完成 <span class="num-em">298 題</span> 人工核對基準題庫與 Agent 實作。
-              </p>
+          <article class="glass-tile reveal">
+            <div class="entry-grid">
+              <div class="entry-meta">研究二<br />進行中</div>
+              <div class="entry-body">
+                <h3>多步驟金融文件計算 Agent</h3>
+                <p>
+                  讓模型自主查詢事實庫、閱讀報告頁面與呼叫計算器解決跨表計算題，探討多步驟下的錯誤上限校準與陷阱題（錯誤前提、缺漏年度）防禦；已完成 <span class="num-em">298 題</span> 人工核對基準題庫與 Agent 實作。
+                </p>
+              </div>
             </div>
           </article>
         </div>
       </section>
 
       <!-- 精選專案 -->
-      <section id="projects" class="section">
+      <section id="projects" class="specs-section">
         <h2 class="section-title">精選專案</h2>
-        <div class="entry-list">
-          <article class="entry-grid">
-            <div class="entry-meta">開源系統<br />FastAPI · RAG</div>
-            <div class="entry-body">
-              <h3>ESG 與財報可驗證問答系統（esg-financial-rag）</h3>
-              <p>
-                以 FastAPI 實作 <span class="num-em">BM25 + Gemini Embedding</span> 混合檢索（RRF）與 <span class="num-em">429</span> 限流退避重試；結合 <span class="num-em">Gemini Flash</span> 結構化輸出與原文逐字引用查核防範幻覺，配備 Tailwind CSS 雙模式 FinTech 介面、<span class="num-em">10 項</span> 離線自動化測試與 GitHub Actions CI。
-              </p>
-              <a href="https://github.com/cyl121/esg-financial-rag" target="_blank" rel="noopener noreferrer" class="text-link entry-link">GitHub 程式碼與 README ↗</a>
+        <div class="research-stack">
+          <article class="glass-tile reveal">
+            <div class="entry-grid">
+              <div class="entry-meta">開源系統<br />FastAPI · RAG</div>
+              <div class="entry-body">
+                <h3>ESG 與財報可驗證問答系統（esg-financial-rag）</h3>
+                <p>
+                  以 FastAPI 實作 <span class="num-em">BM25 + Gemini Embedding</span> 混合檢索（RRF）與 <span class="num-em">429</span> 限流退避重試；結合 <span class="num-em">Gemini Flash</span> 結構化輸出與原文逐字引用查核防範幻覺，配備 Tailwind CSS 雙模式 FinTech 介面、<span class="num-em">10 項</span> 離線自動化測試與 GitHub Actions CI。
+                </p>
+                <a href="https://github.com/cyl121/esg-financial-rag" target="_blank" rel="noopener noreferrer" class="apple-chevron entry-link">GitHub 程式碼與 README <span class="chev no-print" aria-hidden="true">›</span></a>
+              </div>
             </div>
           </article>
         </div>
       </section>
 
       <!-- 學歷 -->
-      <section id="education" class="section">
+      <section id="education" class="specs-section">
         <h2 class="section-title">學歷</h2>
         <div class="entry-list">
           <div class="entry-grid">
@@ -165,7 +175,7 @@
       </section>
 
       <!-- 教學、專題與競賽經歷 -->
-      <section id="experience" class="section">
+      <section id="experience" class="specs-section">
         <h2 class="section-title">教學、專題與競賽經歷</h2>
         <div class="entry-spotlight-list">
           <div class="entry-spotlight-row">
@@ -195,7 +205,7 @@
               <p>
                 與台灣半導體研究中心（TSRI）產學合作，針對癱瘓、中風等臥床行動不便患者設計天花板低光源恆亮注視情境，成功訓練兩套高準確率腦波辨識模型支援五項遠距控制，並交付模型供中心進行晶片化整合。
               </p>
-              <a href="https://youtu.be/UbJ-waKNPrg" target="_blank" rel="noopener noreferrer" class="text-link entry-link">觀看專題 Demo 影片 ↗</a>
+              <a href="https://youtu.be/UbJ-waKNPrg" target="_blank" rel="noopener noreferrer" class="apple-chevron entry-link">觀看專題 Demo 影片 <span class="chev no-print" aria-hidden="true">›</span></a>
             </div>
           </div>
 
@@ -217,7 +227,7 @@
       </section>
 
       <!-- 技能專長 -->
-      <section id="skills" class="section">
+      <section id="skills" class="specs-section">
         <h2 class="section-title">技能專長</h2>
         <div class="skills-spec">
           <div class="entry-grid">

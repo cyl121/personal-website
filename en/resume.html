@@ -19,21 +19,19 @@
   <link rel="alternate" hreflang="en" href="https://cyl121.github.io/personal-website/en/resume.html" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="index.html" class="brand">Yu-Lang Chou</a>
+  <header class="localnav">
+    <div class="container localnav-inner">
+      <a href="index.html" class="localnav-title">Yu-Lang Chou</a>
 
-      <div class="nav-right">
-        <nav class="nav-links" aria-label="Main navigation">
+      <div class="localnav-right">
+        <nav class="localnav-links" aria-label="Main navigation">
           <a href="index.html">Home</a>
           <a href="resume.html" class="active">Resume</a>
           <a href="projects.html">Projects</a>
           <a href="contact.html">Contact</a>
         </nav>
 
-        <span class="nav-divider" aria-hidden="true"></span>
-
-        <div class="nav-controls">
+        <div class="localnav-utils">
           <a href="../zh/resume.html" class="lang-switch" aria-label="切換至中文">
             <span>中</span><span class="sep">/</span><span class="active">EN</span>
           </a>
@@ -46,13 +44,14 @@
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
             </svg>
           </button>
+          <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-apple btn-apple-sm">Resume PDF</a>
         </div>
       </div>
     </div>
   </header>
 
   <main>
-    <div class="container stagger">
+    <div class="container">
       <!-- Print / PDF Resume Header (hidden on screen) -->
       <header class="print-cv-header">
         <div>
@@ -66,84 +65,95 @@
         </div>
       </header>
 
-      <section class="page-head no-print">
-        <div class="page-head-top">
-          <h1>Resume</h1>
-          <div class="page-head-actions">
-            <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="text-link">One-Page PDF ↗</a>
-            <button type="button" id="print-cv-btn" class="copy-trigger">Print / Save PDF</button>
-          </div>
+      <section class="apple-hero apple-hero-compact no-print">
+        <p class="hero-kicker">CURRICULUM VITAE · TECH SPECS</p>
+        <h1 class="hero-display hero-display-sm">
+          <span class="tone-bright">Curriculum Vitae.</span><br />
+          <span class="tone-muted">LLM reliability research, financial agents &amp; engineering.</span>
+        </h1>
+        <p class="hero-lead">
+          Graduate research in LLM reliability and financial calculation agents, education, teaching &amp; competition honors, and technical stack.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-apple">One-Page PDF ↗</a>
+          <button type="button" id="print-cv-btn" class="btn-glass">Print / Save PDF</button>
         </div>
-        <p>Graduate research in LLM reliability and financial calculation agents, education, teaching &amp; competition honors, and technical stack.</p>
       </section>
 
       <!-- Master's Research -->
-      <section id="research" class="section">
+      <section id="research" class="specs-section">
         <h2 class="section-title">Master's Research</h2>
-        <div class="entry-list">
-          <article class="entry-grid">
-            <div class="entry-meta">Study 01<br />Working Draft</div>
-            <div class="entry-body">
-              <h3>Risk-Controlled Local Multimodal RAG for Traditional Chinese ESG Reports</h3>
-              <p>
-                Built a 14-version Traditional Chinese ESG benchmark (<span class="num-em">1,792</span> human-verified queries across 119 reports) for local <span class="num-em">8B</span> VLMs (qwen3-vl:8b) on a single 16 GB GPU. Paired page readers with a coordinate-traceable PDF text-layer numeric fact store and a cross-family 12B VLM reviewer, gated by a logistic selector and <span class="num-em">RCPS</span> (<span class="num-em">2%</span> risk cap): while simple same-model checks abstain on all queries (<span class="num-em">0%</span> coverage), our pipeline achieves a <span class="num-em">1.04%</span> error rate at <span class="num-em">65.6%</span> coverage (<span class="num-em">98.4%</span> precision) on holdout evaluation and keeps error rates <span class="num-em">&le; 1%</span> across three 8B VLM backbones.
-              </p>
+        <div class="research-stack">
+          <article class="glass-tile reveal">
+            <div class="entry-grid">
+              <div class="entry-meta">Study 01<br />Working Draft</div>
+              <div class="entry-body">
+                <h3>Risk-Controlled Local Multimodal RAG for Traditional Chinese ESG Reports</h3>
+                <p>
+                  Built a 14-version Traditional Chinese ESG benchmark (<span class="num-em">1,792</span> human-verified queries across 119 reports) for local <span class="num-em">8B</span> VLMs (qwen3-vl:8b) on a single 16 GB GPU. Paired page readers with a coordinate-traceable PDF text-layer numeric fact store and a cross-family 12B VLM reviewer, gated by a logistic selector and <span class="num-em">RCPS</span> (<span class="num-em">2%</span> risk cap): while simple same-model checks abstain on all queries (<span class="num-em">0%</span> coverage), our pipeline achieves a <span class="num-em">1.04%</span> error rate at <span class="num-em">65.6%</span> coverage (<span class="num-em">98.4%</span> precision) on holdout evaluation and keeps error rates <span class="num-em">&le; 1%</span> across three 8B VLM backbones.
+                </p>
 
-              <div class="benchmark-box" aria-label="qwen3-vl:8b RCPS risk control empirical comparison">
-                <div class="benchmark-caption">qwen3-vl:8b · RCPS 2.0% Risk Cap (1,792-Query Zh-TW ESG Benchmark Holdout)</div>
-                <div class="benchmark-row">
-                  <div class="benchmark-label">
-                    <span class="benchmark-name">Error-Diverse Sources (Fact Store + VLM Reviewer) + RCPS</span>
-                    <span class="benchmark-stat">65.6% coverage · 1.04% error (98.4% prec.)</span>
+                <div class="benchmark-box" aria-label="qwen3-vl:8b RCPS risk control empirical comparison">
+                  <div class="benchmark-caption">qwen3-vl:8b · RCPS 2.0% Risk Cap (1,792-Query Zh-TW ESG Benchmark Holdout)</div>
+                  <div class="benchmark-row">
+                    <div class="benchmark-label">
+                      <span class="benchmark-name">Error-Diverse Sources (Fact Store + VLM Reviewer) + RCPS</span>
+                      <span class="benchmark-stat">65.6% coverage · 1.04% error (98.4% prec.)</span>
+                    </div>
+                    <div class="benchmark-track">
+                      <div class="benchmark-fill" style="width: 65.6%;"></div>
+                    </div>
                   </div>
-                  <div class="benchmark-track">
-                    <div class="benchmark-fill" style="width: 65.6%;"></div>
-                  </div>
-                </div>
-                <div class="benchmark-row">
-                  <div class="benchmark-label">
-                    <span class="benchmark-name-muted">Simple Same-Model Baselines (Confidence / K=3 / Counterfactual)</span>
-                    <span class="benchmark-stat">0.0% coverage (abstain all)</span>
-                  </div>
-                  <div class="benchmark-track">
-                    <div class="benchmark-fill" style="width: 0%;"></div>
+                  <div class="benchmark-row">
+                    <div class="benchmark-label">
+                      <span class="benchmark-name-muted">Simple Same-Model Baselines (Confidence / K=3 / Counterfactual)</span>
+                      <span class="benchmark-stat">0.0% coverage (abstain all)</span>
+                    </div>
+                    <div class="benchmark-track">
+                      <div class="benchmark-fill" style="width: 0%;"></div>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </article>
 
-          <article class="entry-grid">
-            <div class="entry-meta">Study 02<br />In Progress</div>
-            <div class="entry-body">
-              <h3>Multi-Step Financial Document Calculation Agent</h3>
-              <p>
-                Designed an autonomous agent that queries the fact store, reads report pages, and invokes a calculator tool to solve cross-table financial calculations. Investigates multi-step risk-cap calibration and defenses against trap queries (false premises, missing fiscal years); completed a <span class="num-em">298-question</span> human-verified benchmark and agent implementation.
-              </p>
+          <article class="glass-tile reveal">
+            <div class="entry-grid">
+              <div class="entry-meta">Study 02<br />In Progress</div>
+              <div class="entry-body">
+                <h3>Multi-Step Financial Document Calculation Agent</h3>
+                <p>
+                  Designed an autonomous agent that queries the fact store, reads report pages, and invokes a calculator tool to solve cross-table financial calculations. Investigates multi-step risk-cap calibration and defenses against trap queries (false premises, missing fiscal years); completed a <span class="num-em">298-question</span> human-verified benchmark and agent implementation.
+                </p>
+              </div>
             </div>
           </article>
         </div>
       </section>
 
       <!-- Selected Project -->
-      <section id="projects" class="section">
+      <section id="projects" class="specs-section">
         <h2 class="section-title">Selected Project</h2>
-        <div class="entry-list">
-          <article class="entry-grid">
-            <div class="entry-meta">Open Source<br />FastAPI · RAG</div>
-            <div class="entry-body">
-              <h3>Verifiable ESG &amp; Financial Q&amp;A System (esg-financial-rag)</h3>
-              <p>
-                Built a FastAPI pipeline combining <span class="num-em">BM25 + Gemini Embedding</span> hybrid retrieval (RRF) with <span class="num-em">429</span> rate-limit backoff; enforces <span class="num-em">Gemini Flash</span> structured outputs and deterministic verbatim citation checks to prevent hallucinations, backed by a dual-theme FinTech UI, <span class="num-em">10</span> offline tests, and GitHub Actions CI.
-              </p>
-              <a href="https://github.com/cyl121/esg-financial-rag" target="_blank" rel="noopener noreferrer" class="text-link entry-link">GitHub Code &amp; README ↗</a>
+        <div class="research-stack">
+          <article class="glass-tile reveal">
+            <div class="entry-grid">
+              <div class="entry-meta">Open Source<br />FastAPI · RAG</div>
+              <div class="entry-body">
+                <h3>Verifiable ESG &amp; Financial Q&amp;A System (esg-financial-rag)</h3>
+                <p>
+                  Built a FastAPI pipeline combining <span class="num-em">BM25 + Gemini Embedding</span> hybrid retrieval (RRF) with <span class="num-em">429</span> rate-limit backoff; enforces <span class="num-em">Gemini Flash</span> structured outputs and deterministic verbatim citation checks to prevent hallucinations, backed by a dual-theme FinTech UI, <span class="num-em">10</span> offline tests, and GitHub Actions CI.
+                </p>
+                <a href="https://github.com/cyl121/esg-financial-rag" target="_blank" rel="noopener noreferrer" class="apple-chevron entry-link">GitHub Code &amp; README <span class="chev no-print" aria-hidden="true">›</span></a>
+              </div>
             </div>
           </article>
         </div>
       </section>
 
       <!-- Education -->
-      <section id="education" class="section">
+      <section id="education" class="specs-section">
         <h2 class="section-title">Education</h2>
         <div class="entry-list">
           <div class="entry-grid">
@@ -165,7 +175,7 @@
       </section>
 
       <!-- Teaching, Capstone & Competitions -->
-      <section id="experience" class="section">
+      <section id="experience" class="specs-section">
         <h2 class="section-title">Teaching, Capstone &amp; Competitions</h2>
         <div class="entry-spotlight-list">
           <div class="entry-spotlight-row">
@@ -195,7 +205,7 @@
               <p>
                 Industry-academia collaboration with the Taiwan Semiconductor Research Institute (TSRI); designed a ceiling-mounted low-luminance gaze control scenario for bedridden and mobility-impaired patients, training two high-accuracy EEG models for five remote control functions and delivering them for downstream IC chip integration.
               </p>
-              <a href="https://youtu.be/UbJ-waKNPrg" target="_blank" rel="noopener noreferrer" class="text-link entry-link">Watch Demo Video ↗</a>
+              <a href="https://youtu.be/UbJ-waKNPrg" target="_blank" rel="noopener noreferrer" class="apple-chevron entry-link">Watch Demo Video <span class="chev no-print" aria-hidden="true">›</span></a>
             </div>
           </div>
 
@@ -217,7 +227,7 @@
       </section>
 
       <!-- Technical Stack -->
-      <section id="skills" class="section">
+      <section id="skills" class="specs-section">
         <h2 class="section-title">Technical Stack</h2>
         <div class="skills-spec">
           <div class="entry-grid">

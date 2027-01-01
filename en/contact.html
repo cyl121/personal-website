@@ -19,21 +19,19 @@
   <link rel="alternate" hreflang="en" href="https://cyl121.github.io/personal-website/en/contact.html" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="index.html" class="brand">Yu-Lang Chou</a>
+  <header class="localnav">
+    <div class="container localnav-inner">
+      <a href="index.html" class="localnav-title">Yu-Lang Chou</a>
 
-      <div class="nav-right">
-        <nav class="nav-links" aria-label="Main navigation">
+      <div class="localnav-right">
+        <nav class="localnav-links" aria-label="Main navigation">
           <a href="index.html">Home</a>
           <a href="resume.html">Resume</a>
           <a href="projects.html">Projects</a>
           <a href="contact.html" class="active">Contact</a>
         </nav>
 
-        <span class="nav-divider" aria-hidden="true"></span>
-
-        <div class="nav-controls">
+        <div class="localnav-utils">
           <a href="../zh/contact.html" class="lang-switch" aria-label="切換至中文">
             <span>中</span><span class="sep">/</span><span class="active">EN</span>
           </a>
@@ -46,49 +44,72 @@
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
             </svg>
           </button>
+          <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-apple btn-apple-sm">Resume PDF</a>
         </div>
       </div>
     </div>
   </header>
 
   <main>
-    <div class="container stagger">
-      <section class="page-head">
-        <h1>Contact</h1>
-        <div class="status-line" style="margin-top: 8px; margin-bottom: 14px;">
+    <div class="container">
+      <section class="apple-hero apple-hero-compact">
+        <div class="status-pill">
           <span class="status-dot" aria-hidden="true"></span>
           <span>Open to 2027 AI / FinTech Internships</span>
         </div>
-        <p>Feel free to reach out regarding 2027 AI / FinTech internships, LLM reliability research, or verifiable RAG engineering.</p>
+
+        <h1 class="hero-display hero-display-sm">
+          <span class="tone-bright">Get in touch.</span><br />
+          <span class="tone-muted">Let's connect on 2027 AI &amp; FinTech opportunities.</span>
+        </h1>
+
+        <p class="hero-lead">
+          Reach out directly for 2027 AI / FinTech internships, LLM reliability research collaboration, or engineering discussions.
+        </p>
       </section>
 
-      <section class="contact-directory">
-        <div class="spotlight-list">
-          <div class="spotlight-row contact-row">
-            <div class="contact-row-left">
-              <span class="contact-key">Email</span>
-              <span class="contact-val">cyl.0121haha@gmail.com</span>
+      <section aria-label="Contact channels">
+        <div class="contact-bento-grid">
+          <!-- Tile 1: Email -->
+          <article class="glass-tile contact-tile reveal">
+            <div>
+              <div class="contact-orb" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2.5"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+              </div>
+              <p class="tile-kicker">EMAIL · DIRECT</p>
+              <div class="contact-handle">cyl.0121haha@gmail.com</div>
+              <p class="tile-body">
+                Fastest way to reach me for internship interviews, research discussions, or project inquiries.
+              </p>
             </div>
-            <div class="contact-row-actions">
-              <button
-                type="button"
-                id="copy-email-btn"
-                class="copy-trigger"
-                data-email="cyl.0121haha@gmail.com"
-                data-default-label="Copy"
-                data-copied-label="Copied ✓"
-              >Copy</button>
-              <a id="send-email-link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=cyl.0121haha@gmail.com" target="_blank" rel="noopener noreferrer" class="text-link text-link-muted">Mail ↗</a>
+            <div class="tile-footer">
+              <button type="button" id="copy-email-btn" class="btn-apple" data-email="cyl.0121haha@gmail.com">Copy Email</button>
+              <a id="send-email-link" href="https://mail.google.com/mail/?view=cm&fs=1&to=cyl.0121haha@gmail.com" target="_blank" rel="noopener noreferrer" class="apple-chevron">Compose Email <span class="chev" aria-hidden="true">›</span></a>
             </div>
-          </div>
+          </article>
 
-          <a href="https://github.com/cyl121" target="_blank" rel="noopener noreferrer" class="spotlight-row contact-row">
-            <div class="contact-row-left">
-              <span class="contact-key">GitHub</span>
-              <span class="contact-val">github.com/cyl121</span>
+          <!-- Tile 2: GitHub -->
+          <article class="glass-tile contact-tile reveal">
+            <div>
+              <div class="contact-orb" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"></path>
+                </svg>
+              </div>
+              <p class="tile-kicker">GITHUB · OPEN SOURCE</p>
+              <div class="contact-handle">github.com/cyl121</div>
+              <p class="tile-body">
+                Explore source code, automated test suites, and technical documentation for my open-source AI systems.
+              </p>
             </div>
-            <span class="row-meta">Profile <span class="arrow arrow-up-right">↗</span></span>
-          </a>
+            <div class="tile-footer">
+              <a href="https://github.com/cyl121" target="_blank" rel="noopener noreferrer" class="btn-glass">View GitHub Profile</a>
+              <a href="https://github.com/cyl121/esg-financial-rag#readme" target="_blank" rel="noopener noreferrer" class="apple-chevron">esg-financial-rag <span class="chev" aria-hidden="true">›</span></a>
+            </div>
+          </article>
         </div>
       </section>
     </div>
@@ -99,8 +120,8 @@
       <div class="footer-inner">
         <span>© <span id="copyright-year">2026</span> Yu-Lang Chou</span>
         <div class="footer-links">
+          <a href="resume.pdf" target="_blank" rel="noopener noreferrer">One-Page Resume PDF ↗</a>
           <a href="https://github.com/cyl121" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          <a href="index.html">Home</a>
         </div>
       </div>
     </div>
@@ -113,7 +134,7 @@
 
       var mailLink = document.getElementById("send-email-link");
       if (mailLink && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
-        mailLink.setAttribute("href", "mailto:cyl.0121haha@gmail.com");
+        mailLink.href = "mailto:cyl.0121haha@gmail.com";
         mailLink.removeAttribute("target");
         mailLink.removeAttribute("rel");
       }
@@ -132,39 +153,39 @@
       if (copyBtn) {
         var timer = null;
         var markCopied = function () {
-          copyBtn.textContent = copyBtn.getAttribute("data-copied-label");
+          copyBtn.textContent = "Copied";
           copyBtn.classList.add("copied");
-          if (timer) clearTimeout(timer);
+          clearTimeout(timer);
           timer = setTimeout(function () {
-            copyBtn.textContent = copyBtn.getAttribute("data-default-label");
+            copyBtn.textContent = "Copy Email";
             copyBtn.classList.remove("copied");
-          }, 2000);
-        };
-
-        var fallbackCopy = function (text) {
-          var ta = document.createElement("textarea");
-          ta.value = text;
-          ta.style.position = "fixed";
-          ta.style.opacity = "0";
-          document.body.appendChild(ta);
-          ta.select();
-          try {
-            document.execCommand("copy");
-            markCopied();
-          } catch (e) {}
-          document.body.removeChild(ta);
+          }, 2200);
         };
 
         copyBtn.addEventListener("click", function () {
           var email = copyBtn.getAttribute("data-email");
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(email).then(markCopied).catch(function () {
-              fallbackCopy(email);
+              fallbackCopy(email, markCopied);
             });
           } else {
-            fallbackCopy(email);
+            fallbackCopy(email, markCopied);
           }
         });
+      }
+
+      function fallbackCopy(text, onDone) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          onDone();
+        } catch (e) {}
+        document.body.removeChild(ta);
       }
     })();
   </script>

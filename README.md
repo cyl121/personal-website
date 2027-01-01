@@ -9,8 +9,8 @@
 
 ## 設計理念與核心特色
 
-- **Apple visionOS / Liquid Glass 光學設計系統**：零外部框架，結合鈦金屬銀灰棚拍環境光場、置頂懸浮液態玻璃膠囊導覽列（`backdrop-filter` 折射與頂部鏡面高光）、Hover 浮起薄玻璃層、游標跟隨鏡面微反光與 Apple 彈簧分段滑塊切換器，同時保留 `672px` 極簡紀實排版與等寬數據對齊（`tabular-nums`）。
-- **零閃白深／淺雙模式**：預設採用 `#0A0A0A` 深色模式（支援切換至 `#FCFCFC` 淺色模式），於各頁 `<head>` 內同步讀取 `localStorage` 主題偏好，避免換頁瞬間閃白。
+- **Apple.com Pro × WWDC Liquid Glass 設計系統**：零外部框架，採用 `980px` 旗艦展示舞台、置頂滿版 `52px` 毛玻璃 LocalNav（整合 Apple 藍 `#0071E3` 履歷 PDF 按鈕）、居中雙色階大標、24px 大圓角厚液態玻璃 Bento Grid、捲動進場揭露（Scroll Reveal）、游標動態鏡面微反光與蘋果彈簧滑動分段控制器。
+- **零閃白深／淺雙模式**：預設採用 `#000000` 純黑深色舞台與午夜藍銀棚拍背光（支援切換至 `#F5F5F7` 珍珠淺色模式），於各頁 `<head>` 內同步讀取 `localStorage` 主題偏好，避免換頁瞬間閃白。
 - **中／英雙語同頁即時切換**：`zh/` 與 `en/` 四大頁面提供一對一無縫跳轉（例如 `zh/resume.html` ↔ `en/resume.html`），並配置對應的 SEO `hreflang` 標記。
 - **互動式可驗證 RAG 查核預覽器**：於作品集分頁（`projects.html`）以原生 JavaScript 打造互動式管線追蹤預覽器，可切換檢視 `BM25 + Gemini Embedding` 混合檢索（RRF）、`Gemini Flash` 結構化引文輸出與無佐證情境防幻覺拒答軌跡。
 - **研究數據單色視覺化、一頁式 PDF 與克制微互動**：履歷頁內建碩士研究 RCPS 風險控制實驗對照條（`1,792 題` 繁中 ESG 基準保留測試集達成 `65.6%` 作答率、`1.04%` 錯誤率與 `98.4%` 精確率，對比同模型自我檢查基線 `0.0%` 覆蓋率），並支援專屬 `@media print` 一頁式 A4 黑白列印排版與靜態 PDF（`zh/resume.pdf`、`en/resume.pdf`）；全站支援相容 `prefers-reduced-motion` 的 Staggered Blur-Fade 進場淡入與閱讀聚光燈 Hover，首頁與聯絡頁亦提供一鍵複製 Email 功能。
