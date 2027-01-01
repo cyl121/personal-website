@@ -54,7 +54,12 @@ html[data-theme="dark"] {
   --glass-pill-specular:
     inset 0 1px 0.5px rgba(255, 255, 255, 0.34),
     0 2px 6px rgba(0, 0, 0, 0.32);
-  --glint-color: rgba(255, 255, 255, 0.085);
+  --rim-highlight: rgba(255, 255, 255, 0.92);
+  --rim-mid: rgba(165, 210, 255, 0.36);
+  --rim-bevel: rgba(255, 255, 255, 0.30);
+  --rim-counter: rgba(165, 210, 255, 0.16);
+  --glass-sheen-edge: rgba(255, 255, 255, 0.065);
+  --glass-sheen-mid: rgba(195, 222, 255, 0.02);
   --stat-grad: linear-gradient(180deg, #FFFFFF 15%, #B0B8C8 100%);
 
   --bar-fill: linear-gradient(90deg, #2997FF 0%, #86C5FF 100%);
@@ -126,7 +131,12 @@ html[data-theme="light"] {
     inset 0 1px 0.5px #FFFFFF,
     0 2px 6px rgba(0, 0, 0, 0.08),
     0 0 0 0.5px rgba(0, 0, 0, 0.05);
-  --glint-color: rgba(255, 255, 255, 0.48);
+  --rim-highlight: rgba(0, 113, 227, 0.62);
+  --rim-mid: rgba(41, 151, 255, 0.24);
+  --rim-bevel: rgba(0, 113, 227, 0.22);
+  --rim-counter: rgba(41, 151, 255, 0.12);
+  --glass-sheen-edge: rgba(255, 255, 255, 0.58);
+  --glass-sheen-mid: rgba(210, 232, 255, 0.20);
   --stat-grad: linear-gradient(180deg, #1D1D1F 20%, #515154 100%);
 
   --bar-fill: linear-gradient(90deg, #0071E3 0%, #2997FF 100%);
@@ -616,19 +626,58 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: block; }
   position: relative;
 }
 
+/* Crisp Planar Glass Corner Bevel Sheen (edge-only, zero center fog) */
+.glass-tile::before,
+.inspector::before,
+.entry-spotlight-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    var(--rim-angle, 135deg),
+    var(--glass-sheen-edge) 0%,
+    var(--glass-sheen-mid) 11%,
+    transparent 28%
+  );
+  opacity: var(--glint-opacity, 0);
+  transition: opacity 0.3s ease;
+}
+
+/* 1.25px Machined Liquid Glass Rim Refraction (XOR-masked perimeter only) */
 .glass-tile::after,
 .inspector::after,
 .entry-spotlight-row::after {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 2;
   border-radius: inherit;
+  padding: 1.25px;
   pointer-events: none;
-  background: radial-gradient(
-    68px circle at var(--mx, -999px) var(--my, -999px),
-    var(--glint-color) 0%,
-    transparent 52%
-  );
+  background:
+    radial-gradient(
+      260px circle at var(--mx, -999px) var(--my, -999px),
+      var(--rim-highlight) 0%,
+      var(--rim-mid) 36%,
+      transparent 70%
+    ),
+    linear-gradient(
+      var(--rim-angle, 135deg),
+      var(--rim-bevel) 0%,
+      transparent 30%,
+      transparent 76%,
+      var(--rim-counter) 100%
+    );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
   opacity: var(--glint-opacity, 0);
   transition: opacity 0.28s ease;
 }
@@ -642,6 +691,9 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: block; }
   .status-dot {
     animation: none !important;
   }
+  .glass-tile::before,
+  .inspector::before,
+  .entry-spotlight-row::before,
   .glass-tile::after,
   .inspector::after,
   .entry-spotlight-row::after {
@@ -1436,6 +1488,9 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: block; }
   }
 
   body::before,
+  .glass-tile::before,
+  .inspector::before,
+  .entry-spotlight-row::before,
   .glass-tile::after,
   .inspector::after,
   .benchmark-box::after,

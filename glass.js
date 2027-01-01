@@ -33,7 +33,7 @@
     }
   }
 
-  /* 2. visionOS Dynamic Specular Cursor Glint on Liquid Glass Surfaces */
+  /* 2. Liquid Glass Edge Rim Refraction & Planar Bevel Angle */
   if (canHover && !prefersReducedMotion) {
     var surfaces = document.querySelectorAll(
       ".glass-tile, .inspector, .entry-spotlight-row"
@@ -43,11 +43,13 @@
       var rafId = 0;
       var lastX = 0;
       var lastY = 0;
+      var lastAngle = 135;
 
       var flush = function () {
         rafId = 0;
         el.style.setProperty("--mx", lastX + "px");
         el.style.setProperty("--my", lastY + "px");
+        el.style.setProperty("--rim-angle", lastAngle + "deg");
         el.style.setProperty("--glint-opacity", "1");
       };
 
@@ -55,6 +57,9 @@
         var rect = el.getBoundingClientRect();
         lastX = Math.round(e.clientX - rect.left);
         lastY = Math.round(e.clientY - rect.top);
+        var dx = lastX - rect.width / 2;
+        var dy = lastY - rect.height / 2;
+        lastAngle = Math.round(Math.atan2(-dx, dy) * (180 / Math.PI));
         if (!rafId) {
           rafId = window.requestAnimationFrame(flush);
         }
