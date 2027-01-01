@@ -9,7 +9,7 @@
 
 ## 設計理念與核心特色
 
-- **極簡工程師紀實排版**：移除外部 UI 框架與多餘裝飾方框，採用純粹無彩度黑白灰視覺階層、`672px` 閱讀欄寬、細膩 `1px` 分隔線與等寬數字對齊（`tabular-nums`）。
+- **Apple visionOS / Liquid Glass 光學設計系統**：零外部框架，結合鈦金屬銀灰棚拍環境光場、置頂懸浮液態玻璃膠囊導覽列（`backdrop-filter` 折射與頂部鏡面高光）、Hover 浮起薄玻璃層、游標跟隨鏡面微反光與 Apple 彈簧分段滑塊切換器，同時保留 `672px` 極簡紀實排版與等寬數據對齊（`tabular-nums`）。
 - **零閃白深／淺雙模式**：預設採用 `#0A0A0A` 深色模式（支援切換至 `#FCFCFC` 淺色模式），於各頁 `<head>` 內同步讀取 `localStorage` 主題偏好，避免換頁瞬間閃白。
 - **中／英雙語同頁即時切換**：`zh/` 與 `en/` 四大頁面提供一對一無縫跳轉（例如 `zh/resume.html` ↔ `en/resume.html`），並配置對應的 SEO `hreflang` 標記。
 - **互動式可驗證 RAG 查核預覽器**：於作品集分頁（`projects.html`）以原生 JavaScript 打造互動式管線追蹤預覽器，可切換檢視 `BM25 + Gemini Embedding` 混合檢索（RRF）、`Gemini Flash` 結構化引文輸出與無佐證情境防幻覺拒答軌跡。
@@ -22,7 +22,8 @@
 ```text
 personal-website/
 ├── index.html          # 根目錄入口，直接導向 zh/index.html
-├── style.css           # 共用極簡紀實風設計系統（深／淺色變數、微互動與 RWD）
+├── style.css           # 共用 Apple Liquid Glass 光學設計系統（深／淺色、微互動、@media print）
+├── glass.js            # 游標鏡面微反光（Specular Glint）與蘋果滑動分段控制器腳本
 ├── README.md           # 專案說明文件
 ├── zh/                 # 繁體中文版頁面
 │   ├── index.html      # 個人定位、實習狀態、Email 與精選研究／代表作索引
